@@ -461,28 +461,83 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
-  let isDragging = false, lastX = 0, lastY = 0, dragDist = 0;
+  // Mouse & Touch Camera Controls:
+  // - Moving mouse over the 3D canvas rotates camera naturally (no button hold required)
+  // - Supports Pointer Lock when clicking empty canvas for seamless 360° FPS turning (Esc to release)
+  // - Touch drag rotates smoothly on mobile/tablet
+  let isTouchDragging = false, lastX = null, lastY = null, dragDist = 0, pointerEdgeTurn = 0;
+
   canvas.addEventListener('pointerdown', (e) => {
-    isDragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
     dragDist = 0;
-  });
-  window.addEventListener('pointerup', (e) => {
-    if (isDragging && dragDist < 6) {
-      handleCanvasClick(e);
+    if (e.pointerType !== 'mouse') {
+      isTouchDragging = true;
     }
-    isDragging = false;
   });
+
+  window.addEventListener('pointerup', (e) => {
+    if (e.target === canvas && dragDist < 6) {
+      const hit = handleCanvasClick(e);
+      if (!hit && e.pointerType === 'mouse' && canvas.requestPointerLock && document.pointerLockElement !== canvas) {
+        try { canvas.requestPointerLock(); } catch {}
+      }
+    }
+    isTouchDragging = false;
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    lastX = null;
+    lastY = null;
+    pointerEdgeTurn = 0;
+  });
+
   window.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    dragDist += Math.hypot(dx, dy);
-    player.yaw -= dx * 0.0042;
-    player.pitch = Math.max(-0.45, Math.min(0.45, player.pitch - dy * 0.003));
-    lastX = e.clientX;
-    lastY = e.clientY;
+    // Pause free mouse-look when drawer or modal is open or when cursor is over HUD/drawer
+    const modalOpen = document.body.classList.contains('modal-open');
+    if (modalOpen) return;
+
+    if (document.pointerLockElement === canvas) {
+      player.yaw -= (e.movementX || 0) * 0.0028;
+      player.pitch = Math.max(-0.55, Math.min(0.55, player.pitch - (e.movementY || 0) * 0.0022));
+      return;
+    }
+
+    if (e.pointerType === 'mouse') {
+      if (e.target !== canvas) {
+        lastX = null;
+        lastY = null;
+        pointerEdgeTurn = 0;
+        return;
+      }
+      if (lastX === null || lastY === null) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        return;
+      }
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      dragDist += Math.hypot(dx, dy);
+      player.yaw -= dx * 0.0038;
+      player.pitch = Math.max(-0.5, Math.min(0.5, player.pitch - dy * 0.0028));
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      // Gentle edge-pan when cursor rests near far left/right 10% of viewport so 360° turn never gets stuck
+      const rect = canvas.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / (rect.width || 1);
+      if (relX < 0.08) pointerEdgeTurn = 0.85;
+      else if (relX > 0.92) pointerEdgeTurn = -0.85;
+      else pointerEdgeTurn = 0;
+    } else if (isTouchDragging) {
+      const dx = e.clientX - (lastX ?? e.clientX);
+      const dy = e.clientY - (lastY ?? e.clientY);
+      dragDist += Math.hypot(dx, dy);
+      player.yaw -= dx * 0.0045;
+      player.pitch = Math.max(-0.5, Math.min(0.5, player.pitch - dy * 0.003));
+      lastX = e.clientX;
+      lastY = e.clientY;
+    }
   });
 
   // Touch D-pad bindings
@@ -512,7 +567,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hits.length) {
       const idx = hits[0].object.userData.exhibitIndex;
       openExhibitDrawer(exhibitObjects[idx]);
+      return true;
     }
+    return false;
   }
 
   let nearestExhibit = null;
@@ -522,6 +579,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openExhibitDrawer(ex) {
     if (!ex) return;
+    if (document.pointerLockElement && document.exitPointerLock) {
+      try { document.exitPointerLock(); } catch {}
+    }
     const art = ex.artifact;
     HLStorage.recordArtifactView(art.id);
     const saved = HLStorage.isBookmarked(art.id);
@@ -701,6 +761,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const turnSpeed = 1.9 * dt;
       if (keys['q']) player.yaw += turnSpeed;
       if (touchMove.turn) player.yaw += touchMove.turn * turnSpeed;
+      if (pointerEdgeTurn) player.yaw += pointerEdgeTurn * dt;
 
       let fwd = (keys['w'] || keys['arrowup'] ? 1 : 0) - (keys['s'] || keys['arrowdown'] ? 1 : 0) + touchMove.f;
       let strafe = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);

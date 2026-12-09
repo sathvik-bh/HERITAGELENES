@@ -16,11 +16,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  cursor: grab;
+  cursor: crosshair;
   touch-action: none;
-}
-#museum3dCanvas:active {
-  cursor: grabbing;
 }
 
 .museum-hud-top {
