@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "heritagelens-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "heritagelens-db",
+      "database_id": "c3025bf1-0641-4203-9cdd-6d4406b18cf6"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://heritagelens.pages.dev,http://127.0.0.1,http://localhost",
+    "SENDER_NAME": "HeritageLens Museum"
+    // Set SENDER_EMAIL after onboarding your custom domain in Cloudflare Email Service, e.g.:
+    // "SENDER_EMAIL": "noreply@yourdomain.com"
+  }
+}

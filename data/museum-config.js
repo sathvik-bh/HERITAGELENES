@@ -6,8 +6,9 @@ window.HL_CONFIG = {
   appName: 'HeritageLens',
   subtitle: 'Regional Museum & Cultural Artifact Virtual Guide',
   tagline: 'Discover the Past. Experience the Heritage.',
-  version: '1.0.0',
+  version: '1.1.0',
   author: 'Sathvik B H',
+  apiBaseUrl: 'https://heritagelens-api.heritagelens-bh.workers.dev',
   disclaimer: 'Demonstration Prototype: HeritageLens is a student web engineering case study. Schedules, ticket capacities, prices, and booking confirmations are simulated locally in your browser.',
 
   // Simulated Museum Hours & Closure

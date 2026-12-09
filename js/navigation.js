@@ -59,6 +59,29 @@ window.HLUI = (function () {
     const isExploreActive = ['gallery.html', 'timeline.html', 'dynasties.html', 'exhibitions.html', 'audio-guide.html'].includes(page);
     const isVisitActive = ['booking.html', 'my-tickets.html', 'visitor-info.html'].includes(page);
     const isInteractiveActive = ['virtual-museum.html', 'quiz.html', 'collection.html'].includes(page);
+    const currentUser = window.HLAuth ? window.HLAuth.getUser() : null;
+    const accountNavHtml = currentUser
+      ? `
+        <div class="dropdown">
+          <button class="btn-museum-outline py-1 px-2 dropdown-toggle d-inline-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-size:0.82rem;">
+            <i data-lucide="user-check" style="width:15px;height:15px;color:var(--hl-gold);"></i>
+            <span class="d-none d-lg-inline">${escapeHtml(currentUser.fullName.split(' ')[0])}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end hl-dropdown-menu">
+            <li class="px-3 py-1 small text-muted">${escapeHtml(currentUser.email)}</li>
+            <li><hr class="dropdown-divider" style="border-color:var(--border-subtle);"></li>
+            <li><a class="dropdown-item" href="my-tickets.html"><i data-lucide="qr-code" style="width:15px;height:15px;"></i> My Tickets</a></li>
+            <li><a class="dropdown-item" href="collection.html"><i data-lucide="bookmark" style="width:15px;height:15px;"></i> My Collection</a></li>
+            <li><button type="button" class="dropdown-item text-danger" id="hlLogoutNavBtn"><i data-lucide="log-out" style="width:15px;height:15px;"></i> Sign Out</button></li>
+          </ul>
+        </div>
+      `
+      : `
+        <a href="login.html" class="btn-museum-outline py-1 px-3 d-none d-sm-inline-flex" style="font-size:0.82rem;">
+          <i data-lucide="log-in" style="width:15px;height:15px;"></i>
+          <span>Sign In</span>
+        </a>
+      `;
 
     const navHtml = `
       <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -79,6 +102,7 @@ window.HLUI = (function () {
             <button type="button" id="hlThemeToggle" class="btn-icon-circle" title="Toggle viewing theme" aria-label="Toggle viewing theme">
               <i data-lucide="sun" style="width:18px;height:18px;"></i>
             </button>
+            ${accountNavHtml}
             <a href="booking.html" class="btn-museum-gold d-none d-md-inline-flex py-2 px-3" style="font-size:0.84rem;">
               <i data-lucide="ticket" style="width:16px;height:16px;"></i>
               <span>Book Tickets</span>
@@ -131,7 +155,8 @@ window.HLUI = (function () {
                 <a class="nav-link hl-nav-link ${isActive('about.html')}" href="about.html">About</a>
               </li>
             </ul>
-            <div class="d-md-none mt-2 pb-2">
+            <div class="d-md-none mt-2 pb-2 d-grid gap-2">
+              ${currentUser ? '' : '<a href="login.html" class="btn-museum-outline w-100">Sign In / Register</a>'}
               <a href="booking.html" class="btn-museum-gold w-100">
                 <i data-lucide="ticket" style="width:16px;height:16px;"></i> Book Museum Tickets
               </a>
@@ -168,6 +193,15 @@ window.HLUI = (function () {
     if (searchTrigger) {
       searchTrigger.addEventListener('click', () => {
         if (window.HLSearch) window.HLSearch.open();
+      });
+    }
+
+    const logoutBtn = document.getElementById('hlLogoutNavBtn');
+    if (logoutBtn && window.HLAuth) {
+      logoutBtn.addEventListener('click', async () => {
+        await window.HLAuth.logout();
+        showToast('Signed out of HeritageLens', 'log-out');
+        setTimeout(() => window.location.reload(), 300);
       });
     }
   }

@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const bsModal = new bootstrap.Modal(ticketModalEl);
 
   let activeFilter = 'all';
+  let activeModalBooking = null;
 
   function getTodayLocal() {
     const d = new Date();
@@ -85,6 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openPassModal(bookingId) {
     const b = (HLStorage.getState().bookings || []).find(x => x.bookingId === bookingId);
     if (!b) return;
+    activeModalBooking = b;
     const status = classifyStatus(b);
     const body = document.getElementById('ticketPassModalBody');
     body.innerHTML = `
@@ -161,6 +163,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   searchInput.addEventListener('input', render);
   document.getElementById('modalPrintPassBtn').addEventListener('click', () => window.print());
+  const emailPassBtn = document.getElementById('modalEmailPassBtn');
+  if (emailPassBtn && window.HLAuth) {
+    emailPassBtn.addEventListener('click', async () => {
+      if (!activeModalBooking) return;
+      emailPassBtn.disabled = true;
+      try {
+        const res = await window.HLAuth.sendTicketEmail(activeModalBooking);
+        if (res.emailSent) {
+          HLUI.showToast(`Ticket emailed to ${activeModalBooking.visitorEmail}`, 'mail');
+        } else {
+          HLUI.showToast(res.emailError || 'Domain onboarding required for Cloudflare Email Service', 'alert-circle');
+        }
+      } catch {
+        HLUI.showToast('Unable to reach email service right now', 'alert-circle');
+      } finally {
+        emailPassBtn.disabled = false;
+      }
+    });
+  }
 
   render();
 });

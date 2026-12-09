@@ -47,6 +47,17 @@ document.addEventListener('DOMContentLoaded', () => {
   dateInput.min = todayStr;
   dateInput.value = state.visitDate;
 
+  // Prefill visitor fields if signed in
+  const loggedUser = window.HLAuth ? window.HLAuth.getUser() : null;
+  if (loggedUser) {
+    const nEl = document.getElementById('visNameInput');
+    const eEl = document.getElementById('visEmailInput');
+    const pEl = document.getElementById('visPhoneInput');
+    if (nEl && !nEl.value) nEl.value = loggedUser.fullName || '';
+    if (eEl && !eEl.value) eEl.value = loggedUser.email || '';
+    if (pEl && !pEl.value && loggedUser.phone) pEl.value = loggedUser.phone;
+  }
+
   function isClosedDay(dateStr) {
     if (!dateStr) return true;
     const parts = dateStr.split('-').map(Number);
@@ -376,6 +387,28 @@ document.addEventListener('DOMContentLoaded', () => {
     currentStep = 6;
     syncStepUI();
     HLUI.showToast(`Confirmed Demo Ticket ${bookingObj.bookingId}`, 'check-circle');
+
+    // Attempt real confirmation email via Cloudflare Worker + Email Service
+    if (window.HLAuth) {
+      const emailBanner = document.getElementById('bookingEmailStatusBanner');
+      if (emailBanner) {
+        emailBanner.className = 'alert alert-info small mb-4 no-print';
+        emailBanner.textContent = `Sending confirmation email to ${bookingObj.visitorEmail}...`;
+        emailBanner.classList.remove('d-none');
+        window.HLAuth.sendTicketEmail(bookingObj).then(mailRes => {
+          if (mailRes.emailSent) {
+            emailBanner.className = 'alert alert-success small mb-4 no-print';
+            emailBanner.textContent = `Confirmation email delivered to ${bookingObj.visitorEmail} via ${mailRes.provider}.`;
+          } else {
+            emailBanner.className = 'alert alert-warning small mb-4 no-print';
+            emailBanner.textContent = mailRes.emailError || 'Real email delivery requires onboarding your sending domain in Cloudflare Email Service.';
+          }
+        }).catch(() => {
+          emailBanner.className = 'alert alert-warning small mb-4 no-print';
+          emailBanner.textContent = 'Could not reach email service endpoint right now. Your ticket is saved in My Tickets.';
+        });
+      }
+    }
   });
 
   document.querySelectorAll('[data-prev-step]').forEach(btn => {

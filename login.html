@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — HeritageLens</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heritagelens-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="hlPreloader" class="hl-preloader" aria-hidden="true"><div class="hl-preloader-ring"></div></div>
+  <div id="hl-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-eyebrow">Visitor Account</div>
+        <h1 class="display-5 font-display mb-2">Sign In to HeritageLens</h1>
+        <p class="section-subtitle mb-0">Sign in using your Cloudflare D1 account to auto-fill ticket reservations and receive digital pass emails.</p>
+      </div>
+    </section>
+
+    <section class="museum-section pt-4">
+      <div class="container" style="max-width:540px;">
+        <div class="p-4 p-lg-5 rounded" style="background:var(--bg-surface);border:1px solid var(--border-strong);box-shadow:var(--shadow-md);">
+          <div id="loginStatusAlert" class="alert d-none small" role="alert"></div>
+
+          <!-- Login Form -->
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label small fw-semibold">Email Address</label>
+              <input type="email" id="loginEmail" class="form-control hl-input" placeholder="visitor@example.com" required autocomplete="email">
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label small fw-semibold">Password</label>
+              <div class="input-group">
+                <input type="password" id="loginPassword" class="form-control hl-input" placeholder="Enter your password" required autocomplete="current-password">
+                <button type="button" class="btn btn-outline-secondary" id="toggleLoginPwd" aria-label="Show or hide password">
+                  <i data-lucide="eye" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn-museum-gold w-100 py-2 mb-3">Sign In</button>
+          </form>
+
+          <!-- Inline OTP Verification if needed -->
+          <form id="loginOtpForm" class="d-none mt-3 pt-3 border-top" style="border-color:var(--border-subtle)!important;" novalidate>
+            <h2 class="h6 font-display mb-2">Verify Email Address</h2>
+            <p class="small text-muted mb-3">Enter the 6-digit verification code sent to <strong id="loginOtpEmailLabel"></strong>.</p>
+            <div class="mb-3">
+              <label for="loginOtpCode" class="form-label small fw-semibold">6-Digit OTP</label>
+              <input type="text" id="loginOtpCode" maxlength="6" class="form-control hl-input text-center fw-bold" style="letter-spacing:0.35em;font-size:1.25rem;" placeholder="000000" required>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn-museum-gold flex-grow-1">Verify &amp; Sign In</button>
+              <button type="button" id="loginResendOtpBtn" class="btn-museum-outline">Resend Code</button>
+            </div>
+          </form>
+
+          <hr class="my-4" style="border-color:var(--border-subtle);">
+          <div class="text-center small">
+            New to HeritageLens? <a href="register.html" class="fw-semibold">Create a Visitor Account &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hl-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="data/museum-config.js"></script>
+  <script src="data/artifacts.js"></script>
+  <script src="data/dynasties.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/exhibitions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (HLAuth.isLoggedIn()) {
+        window.location.href = 'my-tickets.html';
+        return;
+      }
+      const alertBox = document.getElementById('loginStatusAlert');
+      const loginForm = document.getElementById('loginForm');
+      const otpForm = document.getElementById('loginOtpForm');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      let pendingEmail = '';
+
+      function showAlert(cls, msg) {
+        alertBox.className = `alert ${cls} small`;
+        alertBox.textContent = msg;
+        alertBox.classList.remove('d-none');
+      }
+
+      document.getElementById('toggleLoginPwd').addEventListener('click', () => {
+        const p = document.getElementById('loginPassword');
+        p.type = p.type === 'password' ? 'text' : 'password';
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        if (!email || !password) {
+          showAlert('alert-warning', 'Please enter both email and password.');
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing in...';
+        try {
+          const res = await HLAuth.login({ email, password });
+          if (res.ok) {
+            HLUI.showToast(`Welcome back, ${res.user.fullName}`, 'check-circle');
+            window.location.href = 'index.html';
+            return;
+          }
+          if (res.needsVerification) {
+            pendingEmail = res.email;
+            document.getElementById('loginOtpEmailLabel').textContent = pendingEmail;
+            otpForm.classList.remove('d-none');
+            showAlert('alert-warning', res.error);
+          } else {
+            showAlert('alert-danger', res.error || 'Unable to sign in.');
+          }
+        } catch (err) {
+          showAlert('alert-danger', 'Network error reaching Cloudflare Worker API.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In';
+        }
+      });
+
+      otpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const otp = document.getElementById('loginOtpCode').value.trim();
+        const res = await HLAuth.verifyOtp({ email: pendingEmail, otp });
+        if (res.ok) {
+          window.location.href = 'index.html';
+        } else {
+          showAlert('alert-danger', res.error || 'Invalid OTP code.');
+        }
+      });
+
+      document.getElementById('loginResendOtpBtn').addEventListener('click', async () => {
+        if (!pendingEmail) return;
+        const res = await HLAuth.resendOtp(pendingEmail);
+        if (res.emailSent) showAlert('alert-success', `Fresh 6-digit code sent to ${pendingEmail}.`);
+        else showAlert('alert-warning', res.emailError || 'Could not send email.');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — HeritageLens</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heritagelens-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="hlPreloader" class="hl-preloader" aria-hidden="true"><div class="hl-preloader-ring"></div></div>
+  <div id="hl-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-eyebrow">Visitor Membership</div>
+        <h1 class="display-5 font-display mb-2">Create Your HeritageLens Account</h1>
+        <p class="section-subtitle mb-0">Register in Cloudflare D1 with salted password hashing and receive real verification &amp; ticket emails via Cloudflare Email Service.</p>
+      </div>
+    </section>
+
+    <section class="museum-section pt-4">
+      <div class="container" style="max-width:580px;">
+        <div id="emailServiceBanner" class="alert alert-info small mb-4 d-none" role="status"></div>
+
+        <div class="p-4 p-lg-5 rounded" style="background:var(--bg-surface);border:1px solid var(--border-strong);box-shadow:var(--shadow-md);">
+          <div id="regAlertBox" class="alert d-none small" role="alert"></div>
+
+          <!-- Step 1: Registration Details -->
+          <form id="registerForm" novalidate>
+            <div class="mb-3">
+              <label for="regName" class="form-label small fw-semibold">Full Name *</label>
+              <input type="text" id="regName" class="form-control hl-input" placeholder="e.g., Sathvik B H" required>
+            </div>
+            <div class="mb-3">
+              <label for="regEmail" class="form-label small fw-semibold">Email Address *</label>
+              <input type="email" id="regEmail" class="form-control hl-input" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="mb-3">
+              <label for="regPhone" class="form-label small fw-semibold">Indian Mobile Number (Optional)</label>
+              <input type="tel" id="regPhone" class="form-control hl-input" placeholder="9876543210">
+            </div>
+            <div class="mb-3">
+              <label for="regPassword" class="form-label small fw-semibold">Password (min 8 characters) *</label>
+              <div class="input-group">
+                <input type="password" id="regPassword" class="form-control hl-input" minlength="8" placeholder="At least 8 characters" required autocomplete="new-password">
+                <button type="button" class="btn btn-outline-secondary" id="toggleRegPwd" aria-label="Show or hide password">
+                  <i data-lucide="eye" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label for="regPasswordConfirm" class="form-label small fw-semibold">Confirm Password *</label>
+              <input type="password" id="regPasswordConfirm" class="form-control hl-input" minlength="8" placeholder="Re-enter password" required autocomplete="new-password">
+            </div>
+            <button type="submit" id="regSubmitBtn" class="btn-museum-gold w-100 py-2">Create Account &amp; Send Verification Email</button>
+          </form>
+
+          <!-- Step 2: 6-Digit Email OTP -->
+          <form id="regOtpForm" class="d-none" novalidate>
+            <div class="text-center mb-3">
+              <span class="museum-badge mb-2">Email Verification</span>
+              <h2 class="h4 font-display mb-1">Check Your Inbox</h2>
+              <p class="small text-muted mb-0">Enter the 6-digit code emailed to <strong id="regOtpTarget"></strong>.</p>
+            </div>
+            <div class="mb-3">
+              <label for="regOtpInput" class="form-label small fw-semibold">Verification Code</label>
+              <input type="text" id="regOtpInput" maxlength="6" class="form-control hl-input text-center fw-bold" style="letter-spacing:0.35em;font-size:1.35rem;" placeholder="000000" required>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn-museum-gold py-2">Verify &amp; Activate Account</button>
+              <button type="button" id="regResendBtn" class="btn-museum-outline py-2">Resend Verification Code</button>
+            </div>
+          </form>
+
+          <hr class="my-4" style="border-color:var(--border-subtle);">
+          <div class="text-center small">
+            Already registered? <a href="login.html" class="fw-semibold">Sign In Here &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hl-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="data/museum-config.js"></script>
+  <script src="data/artifacts.js"></script>
+  <script src="data/dynasties.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/exhibitions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (HLAuth.isLoggedIn()) {
+        window.location.href = 'my-tickets.html';
+        return;
+      }
+      const healthBanner = document.getElementById('emailServiceBanner');
+      const alertBox = document.getElementById('regAlertBox');
+      const regForm = document.getElementById('registerForm');
+      const otpForm = document.getElementById('regOtpForm');
+      const submitBtn = document.getElementById('regSubmitBtn');
+      let registeredEmail = '';
+
+      try {
+        const health = await HLAuth.checkHealth();
+        if (health.ok && !health.emailConfigured) {
+          healthBanner.innerHTML = '<strong>Cloudflare Email Service Setup Pending:</strong> User registration &amp; D1 database are active, but sending real emails requires onboarding your domain in <em>Cloudflare Dashboard &rarr; Compute &amp; AI &rarr; Email Service</em> and configuring <code>SENDER_EMAIL</code> on <code>heritagelens-api</code>.';
+          healthBanner.classList.remove('d-none');
+        }
+      } catch {}
+
+      function showAlert(cls, msg) {
+        alertBox.className = `alert ${cls} small`;
+        alertBox.textContent = msg;
+        alertBox.classList.remove('d-none');
+      }
+
+      document.getElementById('toggleRegPwd').addEventListener('click', () => {
+        const p = document.getElementById('regPassword');
+        p.type = p.type === 'password' ? 'text' : 'password';
+      });
+
+      regForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const confirm = document.getElementById('regPasswordConfirm').value;
+
+        if (fullName.length < 2) return showAlert('alert-warning', 'Please enter your full name.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAlert('alert-warning', 'Please enter a valid email address.');
+        if (password.length < 8) return showAlert('alert-warning', 'Password must be at least 8 characters.');
+        if (password !== confirm) return showAlert('alert-warning', 'Passwords do not match.');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating Account...';
+        try {
+          const res = await HLAuth.register({ fullName, email, phone, password });
+          if (!res.ok) {
+            showAlert('alert-danger', res.error || 'Registration failed.');
+            return;
+          }
+          if (res.requiresOtp) {
+            registeredEmail = res.email;
+            regForm.classList.add('d-none');
+            otpForm.classList.remove('d-none');
+            document.getElementById('regOtpTarget').textContent = registeredEmail;
+            showAlert(res.emailSent ? 'alert-success' : 'alert-warning', res.message);
+          } else {
+            // Account activated directly because domain email service isn't onboarded yet
+            showAlert('alert-info', res.message);
+            setTimeout(() => { window.location.href = 'booking.html'; }, 1800);
+          }
+        } catch (err) {
+          showAlert('alert-danger', 'Network error reaching Cloudflare Worker API.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create Account & Send Verification Email';
+        }
+      });
+
+      otpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const otp = document.getElementById('regOtpInput').value.trim();
+        const res = await HLAuth.verifyOtp({ email: registeredEmail, otp });
+        if (res.ok) {
+          HLUI.showToast('Account verified! Welcome to HeritageLens.', 'check-circle');
+          window.location.href = 'index.html';
+        } else {
+          showAlert('alert-danger', res.error || 'Verification failed.');
+        }
+      });
+
+      document.getElementById('regResendBtn').addEventListener('click', async () => {
+        if (!registeredEmail) return;
+        const res = await HLAuth.resendOtp(registeredEmail);
+        showAlert(res.emailSent ? 'alert-success' : 'alert-warning', res.emailSent ? `New code sent to ${registeredEmail}.` : (res.emailError || 'Unable to send email.'));
+      });
+    });
+  </script>
+</body>
+</html>
