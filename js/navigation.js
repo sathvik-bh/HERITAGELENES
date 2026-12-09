@@ -3,8 +3,8 @@
  */
 window.HLUI = (function () {
   function getCurrentPage() {
-    const path = window.location.pathname.split('/').pop() || 'index.html';
-    return path === '' ? 'index.html' : path;
+    const raw = (window.location.pathname.split('/').pop() || 'index').toLowerCase().replace(/\.html$/, '');
+    return (raw || 'index') + '.html';
   }
 
   function applyTheme(theme) {

@@ -33,10 +33,10 @@ window.HLAuth = (function () {
     localStorage.removeItem(AUTH_KEY);
   }
 
-  // Enforce Register-first gate on all museum pages (except login.html & register.html)
+  // Enforce Register-first gate on all museum pages (supports both .html and Cloudflare Pretty URLs)
   (function enforceAuthGate() {
-    const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    if (page === 'login.html' || page === 'register.html') return;
+    const rawPage = (window.location.pathname.split('/').pop() || 'index').toLowerCase().replace(/\.html$/, '');
+    if (rawPage === 'login' || rawPage === 'register') return;
     if (!loadSession()) {
       window.location.replace('register.html');
     }
