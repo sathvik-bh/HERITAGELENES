@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitor Information — HeritageLens</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heritagelens-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="hlPreloader" class="hl-preloader" aria-hidden="true"><div class="hl-preloader-ring"></div></div>
+  <div id="hl-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="demo-notice-pill mb-2">Demonstration Prototype Policies &bull; Non-Governmental Simulation</div>
+        <h1 class="display-5 font-display mb-2">Visitor Information &amp; Guidelines</h1>
+        <p class="section-subtitle mb-0">
+          Plan your visit with simulated opening hours, entry tariffs, gallery etiquette, accessibility commitments, and frequently asked questions.
+        </p>
+      </div>
+    </section>
+
+    <section class="museum-section pt-4">
+      <div class="container">
+        <div class="alert alert-info mb-4" role="note">
+          <strong>Prototype Notice:</strong> HeritageLens is a student web application case study and does not represent an actual government archaeological museum. All hours, fees, and facilities below represent simulated demonstration museum policies.
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 rounded h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <i data-lucide="clock" style="width:26px;height:26px;color:var(--hl-gold);" class="mb-2"></i>
+              <h2 class="h5 font-display">Simulated Opening Hours</h2>
+              <ul class="small ps-3 mb-2">
+                <li><strong>Tuesday – Sunday:</strong> 9:00 AM – 5:00 PM</li>
+                <li><strong>Last Entry Slot:</strong> 3:30 PM – 5:00 PM</li>
+                <li><strong>Closed:</strong> Mondays &amp; Scheduled Conservation Days</li>
+                <li><strong>Recommended Duration:</strong> 90 – 120 minutes</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 rounded h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <i data-lucide="ticket" style="width:26px;height:26px;color:var(--hl-gold);" class="mb-2"></i>
+              <h2 class="h5 font-display">Demonstration Entry Tariffs</h2>
+              <ul class="small ps-3 mb-3">
+                <li><strong>Adult (18–59 yrs):</strong> &#8377;100</li>
+                <li><strong>Student (valid ID):</strong> &#8377;50</li>
+                <li><strong>Child (5–17 yrs):</strong> &#8377;30 (Under 5 free)</li>
+                <li><strong>Senior Citizen (60+):</strong> &#8377;60</li>
+              </ul>
+              <a href="booking.html" class="small fw-semibold">Book Simulated Pass &rarr;</a>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-lg-4" id="accessibility">
+            <div class="p-4 rounded h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <i data-lucide="accessibility" style="width:26px;height:26px;color:var(--hl-gold);" class="mb-2"></i>
+              <h2 class="h5 font-display">Accessibility &amp; Facilities</h2>
+              <ul class="small ps-3 mb-0">
+                <li>Step-free ramps, tactile floor strips, and elevator access across halls (demo facility layout).</li>
+                <li>Full text transcripts and Web Speech audio guides on every exhibit.</li>
+                <li>2D Accessible Gallery fallback for non-WebGL / low-motion devices.</li>
+                <li>Drinking water, cloakroom, orientation lounge, and student study corner.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-6">
+            <div class="p-4 rounded h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <h3 class="h5 font-display mb-3">Gallery Etiquette &amp; Photography Rules</h3>
+              <ul class="small ps-3 mb-0 d-grid gap-2">
+                <li><strong>No Flash Photography:</strong> Non-flash handheld photography is allowed in stone sculpture halls, but flash is strictly prohibited near Mysore paintings and palm-leaf manuscripts to prevent pigment degradation.</li>
+                <li><strong>Do Not Touch Artifacts:</strong> Natural skin oils and friction erode ancient sandstone, soapstone carvings, and bronze patinas.</li>
+                <li><strong>Quiet Zones:</strong> Keep mobile devices on silent while using the HeritageLens Audio Guide with headphones.</li>
+                <li><strong>Prohibited Items:</strong> Large backpacks, tripods, food, beverages, and sharp tools must be deposited at the simulated cloakroom.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="p-4 rounded h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <h3 class="h5 font-display mb-3">School &amp; University Educational Visits</h3>
+              <p class="small mb-2">
+                Student groups studying Karnataka history, epigraphy, or architecture can combine HeritageLens pre-visit modules—such as the Historical Timeline, 3D Virtual Museum, and Heritage Quiz—with physical gallery worksheets.
+              </p>
+              <ul class="small ps-3 mb-0 d-grid gap-1">
+                <li>Pre-visit briefing via <a href="exhibitions.html">Digital Exhibitions</a>.</li>
+                <li>Audio-assisted self-guided tours via <a href="audio-guide.html">Audio Guide</a>.</li>
+                <li>Post-visit assessment using the 56-question <a href="quiz.html">Heritage Quiz</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bootstrap FAQ Accordion -->
+        <h2 class="h4 font-display mb-3">Frequently Asked Questions</h2>
+        <div class="accordion" id="visitorFaqAccordion">
+          <div class="accordion-item" style="background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-primary);">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" style="background:var(--bg-surface);color:var(--text-primary);">
+                Are the tickets booked on HeritageLens valid for a real physical museum?
+              </button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#visitorFaqAccordion">
+              <div class="accordion-body small text-muted">
+                No. HeritageLens is a university web application case study prototype. All timed-entry bookings, seat capacities, and QR codes are simulated locally in your browser’s LocalStorage and do not collect real money or reserve entry at a real museum.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item" style="background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-primary);">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" style="background:var(--bg-surface);color:var(--text-primary);">
+                Why does the gallery distinguish physical museum artifacts from architectural landmarks?
+              </button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#visitorFaqAccordion">
+              <div class="accordion-body small text-muted">
+                Many iconic Karnataka treasures—such as the Belur Chennakeshava carvings, Badami Caves, and Hampi Stone Chariot—remain in-situ architectural monuments rather than movable museum objects. Clear labeling ensures scholarly accuracy.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item" style="background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-primary);">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" style="background:var(--bg-surface);color:var(--text-primary);">
+                What happens if my device cannot run the 3D Virtual Museum?
+              </button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#visitorFaqAccordion">
+              <div class="accordion-body small text-muted">
+                HeritageLens automatically detects WebGL availability and provides an accessible 2D Virtual Exhibition view organized by the same five museum halls, complete with artifact spotlight modals and audio narration.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hl-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="data/museum-config.js"></script>
+  <script src="data/artifacts.js"></script>
+  <script src="data/dynasties.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/exhibitions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

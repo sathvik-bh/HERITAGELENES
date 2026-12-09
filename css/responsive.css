@@ -1,0 +1,62 @@
+/* ==========================================================================
+   HeritageLens — Responsive Refinements
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  .hero-arch-frame img {
+    height: 420px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .museum-section {
+    padding: 3.75rem 0;
+  }
+  .hero-cinematic {
+    min-height: auto;
+    padding: 6.5rem 0 3.75rem;
+  }
+  .hero-arch-frame img {
+    height: 360px;
+  }
+  .page-hero {
+    padding: 6.5rem 0 2.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .museum-section {
+    padding: 3rem 0;
+  }
+  .hero-arch-frame {
+    border-radius: 140px 140px 14px 14px;
+    padding: 8px;
+  }
+  .hero-arch-frame img {
+    height: 290px;
+    border-radius: 132px 132px 10px 10px;
+  }
+  .hl-toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+  .hl-toast {
+    min-width: auto;
+    max-width: 100%;
+  }
+}
+
+@media print {
+  .no-print,
+  .hl-navbar,
+  .hl-footer,
+  .hl-preloader,
+  .hl-toast-container {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

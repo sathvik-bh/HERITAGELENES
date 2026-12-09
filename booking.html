@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Museum Tickets — HeritageLens</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heritagelens-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="hlPreloader" class="hl-preloader" aria-hidden="true"><div class="hl-preloader-ring"></div></div>
+  <div id="hl-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero no-print">
+      <div class="container">
+        <div class="demo-notice-pill mb-2">Simulated Booking Engine &bull; No Real Payment Collected</div>
+        <h1 class="display-5 font-display mb-2">Book Timed Museum Entry</h1>
+        <p class="section-subtitle mb-0">
+          Reserve a simulated timed-entry pass, check live LocalStorage slot capacities, and generate a printable QR digital ticket.
+        </p>
+      </div>
+    </section>
+
+    <section class="museum-section pt-4">
+      <div class="container" style="max-width:920px;">
+        <!-- 6-Step Progress Bar -->
+        <div class="booking-stepper mb-4 no-print">
+          <div class="booking-step-pill is-active" data-step-pill="1">1. Visit Date</div>
+          <div class="booking-step-pill" data-step-pill="2">2. Time Slot</div>
+          <div class="booking-step-pill" data-step-pill="3">3. Tickets</div>
+          <div class="booking-step-pill" data-step-pill="4">4. Visitor Info</div>
+          <div class="booking-step-pill" data-step-pill="5">5. Review</div>
+          <div class="booking-step-pill" data-step-pill="6">6. QR Ticket</div>
+        </div>
+
+        <div class="p-4 p-lg-5 rounded" style="background:var(--bg-surface);border:1px solid var(--border-subtle);box-shadow:var(--shadow-md);">
+          <!-- Step 1: Date -->
+          <div class="booking-step-pane" data-step="1">
+            <h2 class="h4 font-display mb-2">Step 1: Select Visit Date</h2>
+            <p class="small text-muted mb-3">Museum open Tuesday – Sunday (9:00 AM – 5:00 PM). Simulated closure on Mondays; past dates are blocked.</p>
+            <div class="row g-3 align-items-end">
+              <div class="col-md-6">
+                <label for="bookingDateInput" class="form-label small fw-semibold">Visit Date</label>
+                <input type="date" id="bookingDateInput" class="form-control hl-input">
+              </div>
+              <div class="col-md-6">
+                <button type="button" id="step1NextBtn" class="btn-museum-gold w-100">Continue to Time Slots &rarr;</button>
+              </div>
+            </div>
+            <div id="bookingDateStatus" class="alert mt-3 mb-0 small" role="status"></div>
+          </div>
+
+          <!-- Step 2: Slot -->
+          <div class="booking-step-pane d-none" data-step="2">
+            <h2 class="h4 font-display mb-2">Step 2: Select Timed Entry Slot</h2>
+            <p class="small text-muted mb-3">Capacities update dynamically in your browser’s LocalStorage to prevent overbooking.</p>
+            <div class="row g-3 mb-4" id="bookingSlotsGrid"></div>
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn-museum-outline" data-prev-step="1">&larr; Back</button>
+              <button type="button" id="step2NextBtn" class="btn-museum-gold">Continue to Tickets &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Categories -->
+          <div class="booking-step-pane d-none" data-step="3">
+            <h2 class="h4 font-display mb-2">Step 3: Select Ticket Categories</h2>
+            <p class="small text-muted mb-3">Simulated pricing in INR. Maximum 10 tickets per demonstration booking.</p>
+            <div class="d-grid gap-2 mb-4" id="bookingCategoriesList"></div>
+            <div class="p-3 rounded mb-4 d-flex flex-wrap justify-content-between align-items-center" style="background:var(--bg-secondary);border:1px solid var(--border-strong);">
+              <div>
+                <span class="small text-muted d-block">Selected Visitors</span>
+                <strong id="bookingTotalCount">1</strong>
+              </div>
+              <div class="text-end">
+                <span class="small text-muted d-block">Simulated Total</span>
+                <strong class="fs-4 font-display" style="color:var(--hl-gold);" id="bookingTotalAmount">&#8377;100</strong>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn-museum-outline" data-prev-step="2">&larr; Back</button>
+              <button type="button" id="step3NextBtn" class="btn-museum-gold">Visitor Details &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Visitor Info -->
+          <div class="booking-step-pane d-none" data-step="4">
+            <h2 class="h4 font-display mb-2">Step 4: Visitor Information</h2>
+            <p class="small text-muted mb-3">Stored locally only for this demonstration booking. No data is transmitted to external servers.</p>
+            <form id="visitorInfoForm" novalidate>
+              <div id="visFormError" class="alert alert-danger small d-none" role="alert"></div>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label for="visNameInput" class="form-label small fw-semibold">Full Name *</label>
+                  <input type="text" id="visNameInput" class="form-control hl-input" placeholder="e.g., Ananya Kulkarni" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="visEmailInput" class="form-label small fw-semibold">Email Address *</label>
+                  <input type="email" id="visEmailInput" class="form-control hl-input" placeholder="ananya@example.com" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="visPhoneInput" class="form-label small fw-semibold">Indian Mobile Number *</label>
+                  <input type="tel" id="visPhoneInput" class="form-control hl-input" placeholder="9876543210" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="visSummaryCount" class="form-label small fw-semibold">Visitors</label>
+                  <input type="text" id="visSummaryCount" class="form-control hl-input" readonly>
+                </div>
+                <div class="col-md-6">
+                  <label for="visSummaryDate" class="form-label small fw-semibold">Visit Date</label>
+                  <input type="text" id="visSummaryDate" class="form-control hl-input" readonly>
+                </div>
+                <div class="col-md-6">
+                  <label for="visSummarySlot" class="form-label small fw-semibold">Time Slot</label>
+                  <input type="text" id="visSummarySlot" class="form-control hl-input" readonly>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between">
+                <button type="button" class="btn-museum-outline" data-prev-step="3">&larr; Back</button>
+                <button type="submit" class="btn-museum-gold">Review Booking &rarr;</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 5: Review -->
+          <div class="booking-step-pane d-none" data-step="5">
+            <h2 class="h4 font-display mb-3">Step 5: Booking Review</h2>
+            <div class="p-4 rounded mb-3" id="bookingReviewBox" style="background:var(--bg-secondary);border:1px solid var(--border-subtle);"></div>
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="bookingTermsCheck" checked>
+              <label class="form-check-label small text-muted" for="bookingTermsCheck">
+                I understand this is a simulated university case-study booking prototype and no real payment or physical museum reservation occurs.
+              </label>
+            </div>
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn-museum-outline" data-prev-step="4">&larr; Edit Details</button>
+              <button type="button" id="confirmBookingBtn" class="btn-museum-gold">Generate Digital Ticket &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Step 6: Confirmation -->
+          <div class="booking-step-pane d-none" data-step="6">
+            <div class="text-center mb-4 no-print">
+              <span class="museum-badge mb-2">Demonstration Booking Confirmed</span>
+              <h2 class="h3 font-display mb-1">Your Digital Museum Pass</h2>
+              <p class="small text-muted mb-0">Saved to <a href="my-tickets.html">My Tickets</a> in LocalStorage.</p>
+            </div>
+            <div id="bookingTicketMount" class="mb-4"></div>
+            <div class="d-flex flex-wrap justify-content-center gap-3 no-print">
+              <button type="button" id="printTicketBtn" class="btn-museum-gold">
+                <i data-lucide="printer" style="width:16px;height:16px;"></i> Print / Save as PDF
+              </button>
+              <a href="my-tickets.html" class="btn-museum-outline">
+                <i data-lucide="qr-code" style="width:16px;height:16px;"></i> View My Tickets
+              </a>
+              <a href="booking.html" class="btn-museum-outline">Book Another Pass</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hl-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="data/museum-config.js"></script>
+  <script src="data/artifacts.js"></script>
+  <script src="data/dynasties.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/exhibitions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

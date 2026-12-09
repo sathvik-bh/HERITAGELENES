@@ -1,0 +1,103 @@
+/* ==========================================================================
+   HeritageLens — Interactive Historical Timeline Styles
+   Horizontal rail on desktop, vertical timeline on mobile
+   ========================================================================== */
+
+.timeline-track-wrap {
+  position: relative;
+  overflow-x: auto;
+  padding: 2rem 1rem 1.5rem;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--hl-gold) var(--bg-secondary);
+}
+
+.timeline-track {
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+  min-width: max-content;
+  padding-top: 1.5rem;
+}
+
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(201,162,39,0.2), var(--hl-gold), rgba(201,162,39,0.2));
+}
+
+.timeline-node-card {
+  width: 245px;
+  flex-shrink: 0;
+  position: relative;
+  padding-top: 2rem;
+  cursor: pointer;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 4px;
+  left: 24px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 3px solid var(--hl-gold);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  z-index: 2;
+}
+
+.timeline-node-card:hover .timeline-dot,
+.timeline-node-card.is-active .timeline-dot {
+  background: var(--hl-gold);
+  transform: scale(1.22);
+  box-shadow: 0 0 0 6px rgba(201, 162, 39, 0.25);
+}
+
+.timeline-node-body {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  height: 100%;
+  transition: all 0.28s ease;
+}
+
+.timeline-node-card.is-active .timeline-node-body {
+  border-color: var(--hl-gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 767.98px) {
+  .timeline-track-wrap {
+    overflow-x: visible;
+    padding: 0.5rem 0;
+  }
+  .timeline-track {
+    flex-direction: column;
+    min-width: 100%;
+    padding-top: 0;
+    padding-left: 1.75rem;
+  }
+  .timeline-track::before {
+    top: 12px;
+    bottom: 12px;
+    left: 10px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, rgba(201,162,39,0.2), var(--hl-gold), rgba(201,162,39,0.2));
+  }
+  .timeline-node-card {
+    width: 100%;
+    padding-top: 0;
+  }
+  .timeline-dot {
+    top: 18px;
+    left: -27px;
+  }
+}

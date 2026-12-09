@@ -1,0 +1,230 @@
+/* ==========================================================================
+   HeritageLens — Global Styles & Typography
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 39, 0.4);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hl-gold);
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.font-serif-narrative {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  line-height: 1.75;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--hl-gold);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover {
+  color: var(--hl-gold-light);
+}
+
+/* Accessibility Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--hl-gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--hl-gold);
+  color: var(--text-on-gold);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 14px;
+}
+
+/* Section Helpers */
+.museum-section {
+  padding: 5rem 0;
+  position: relative;
+}
+
+.museum-section-alt {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-sandstone);
+  border-bottom: 1px solid var(--border-sandstone);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--hl-gold);
+  margin-bottom: 0.85rem;
+}
+
+.section-eyebrow::before,
+.section-eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--hl-gold);
+  opacity: 0.65;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  margin-bottom: 0.9rem;
+}
+
+.section-subtitle {
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 1.03rem;
+}
+
+/* Architectural Gold Divider */
+.arch-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem auto;
+  max-width: 320px;
+}
+.arch-divider::before,
+.arch-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hl-gold), transparent);
+}
+.arch-divider-diamond {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--hl-gold);
+  transform: rotate(45deg);
+}
+
+/* Museum Preloader */
+.hl-preloader {
+  position: fixed;
+  inset: 0;
+  background: #0B0B0F;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.hl-preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hl-preloader-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 162, 39, 0.2);
+  border-top-color: #C9A227;
+  animation: hlSpin 1s linear infinite;
+}
+
+/* Page Banner Header for Inner Pages */
+.page-hero {
+  position: relative;
+  padding: 7.5rem 0 3.75rem;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(201, 162, 39, 0.14), transparent 50%),
+    linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hl-gold), transparent);
+}
+
+/* Prototype Banner Notice */
+.demo-notice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  background: var(--hl-gold-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--hl-gold);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

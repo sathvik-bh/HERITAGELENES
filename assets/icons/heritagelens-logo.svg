@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="HeritageLens Logo">
+  <defs>
+    <linearGradient id="hlGoldGrad" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8CA64"/>
+      <stop offset="50%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#9A7315"/>
+    </linearGradient>
+    <linearGradient id="hlBronzeGrad" x1="30" y1="20" x2="90" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8C3A5"/>
+      <stop offset="100%" stop-color="#CD7F32"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Museum Arch -->
+  <path d="M22 104V56C22 31.699 39.013 14 60 14C80.987 14 98 31.699 98 56V104" stroke="url(#hlGoldGrad)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Temple Stepped Pedestal Base -->
+  <path d="M12 104H108M18 112H102" stroke="url(#hlGoldGrad)" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Inner Architectural Pillars -->
+  <path d="M34 104V58C34 41.431 45.641 28 60 28C74.359 28 86 41.431 86 58V104" stroke="url(#hlBronzeGrad)" stroke-width="2" stroke-dasharray="3 3"/>
+  <!-- Viewing Lens Aperture -->
+  <circle cx="60" cy="60" r="19" stroke="url(#hlGoldGrad)" stroke-width="3.5" fill="rgba(201,162,39,0.12)"/>
+  <circle cx="60" cy="60" r="9.5" stroke="#F5F0E6" stroke-width="2"/>
+  <circle cx="65" cy="55" r="2.2" fill="#E8CA64"/>
+  <!-- Keystone Crown -->
+  <path d="M60 6L64 14H56L60 6Z" fill="url(#hlGoldGrad)"/>
+</svg>

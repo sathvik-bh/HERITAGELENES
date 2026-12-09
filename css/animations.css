@@ -1,0 +1,113 @@
+/* ==========================================================================
+   HeritageLens — Animations & Motion
+   ========================================================================== */
+
+@keyframes hlSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hlFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes hlPulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.35); }
+  50% { box-shadow: 0 0 0 12px rgba(201, 162, 39, 0); }
+}
+
+@keyframes hlSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hlScrollCue {
+  0% { transform: translateY(0); opacity: 0.9; }
+  65% { transform: translateY(8px); opacity: 0.35; }
+  100% { transform: translateY(0); opacity: 0.9; }
+}
+
+.scroll-cue-dot {
+  animation: hlScrollCue 1.8s ease-in-out infinite;
+}
+
+/* Subtle 3D Tilt Card Effect */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Hero Section Styling */
+.hero-cinematic {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6.5rem 0 4.5rem;
+  overflow: hidden;
+  background: #0B0B0F;
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.34;
+  transform: scale(1.06);
+  filter: saturate(0.88) contrast(1.05);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 45%, rgba(201, 162, 39, 0.18), transparent 45%),
+    linear-gradient(90deg, rgba(11, 11, 15, 0.94) 0%, rgba(11, 11, 15, 0.78) 55%, rgba(11, 11, 15, 0.55) 100%),
+    linear-gradient(180deg, rgba(11, 11, 15, 0.75) 0%, transparent 25%, rgba(11, 11, 15, 0.98) 100%);
+}
+
+[data-theme="light"] .hero-cinematic .hero-title-light,
+.hero-cinematic h1,
+.hero-cinematic .hero-lead {
+  color: #F5F0E6 !important;
+}
+.hero-cinematic .hero-lead {
+  color: #D8C3A5 !important;
+}
+
+.hero-arch-frame {
+  position: relative;
+  border-radius: 200px 200px 18px 18px;
+  padding: 12px;
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  background: linear-gradient(180deg, rgba(201, 162, 39, 0.16), rgba(11, 11, 15, 0.6));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 40px rgba(201, 162, 39, 0.15);
+}
+
+.hero-arch-frame img {
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  border-radius: 190px 190px 12px 12px;
+  display: block;
+}
+
+.hero-arch-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  background: rgba(11, 11, 15, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  color: #F5F0E6;
+}

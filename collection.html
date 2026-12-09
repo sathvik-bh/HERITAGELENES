@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Collection — HeritageLens</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heritagelens-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="hlPreloader" class="hl-preloader" aria-hidden="true"><div class="hl-preloader-ring"></div></div>
+  <div id="hl-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <div class="section-eyebrow">Personal Museum Shelf</div>
+            <h1 class="display-5 font-display mb-2">My Collection</h1>
+            <p class="section-subtitle mb-0">Saved artifacts, recently inspected exhibits, and tailored heritage recommendations stored locally without requiring login.</p>
+          </div>
+          <span class="museum-badge fs-6 px-3 py-2" id="colCountBadge">0 Saved</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="museum-section pt-4">
+      <div class="container">
+        <div class="p-3 rounded mb-4" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+          <div class="row g-3">
+            <div class="col-md-5">
+              <input type="search" id="colSearchInput" class="form-control hl-input" placeholder="Search saved artifacts...">
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <select id="colDynastyFilter" class="form-select hl-select"><option value="">All Dynasties</option></select>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <select id="colCategoryFilter" class="form-select hl-select"><option value="">All Categories</option></select>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="h4 font-display mb-3">Bookmarked Artifacts</h2>
+        <div class="row g-4 mb-5" id="colSavedGrid"></div>
+
+        <h2 class="h4 font-display mb-3">Recently Viewed</h2>
+        <div class="row g-3 mb-5" id="colRecentGrid"></div>
+
+        <h2 class="h4 font-display mb-3">Continue Exploring</h2>
+        <div class="row g-3" id="colRecGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hl-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="data/museum-config.js"></script>
+  <script src="data/artifacts.js"></script>
+  <script src="data/dynasties.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/exhibitions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/artifact-viewer.js"></script>
+  <script src="js/collection.js"></script>
+</body>
+</html>

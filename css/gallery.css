@@ -1,0 +1,40 @@
+/* ==========================================================================
+   HeritageLens — Artifact Gallery Styles
+   ========================================================================== */
+
+.gallery-filter-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-list-card {
+  display: flex;
+  flex-direction: row;
+  gap: 1.25rem;
+}
+
+.gallery-list-card .museum-card-img-wrap {
+  width: 260px;
+  min-width: 260px;
+  aspect-ratio: 4 / 3;
+}
+
+@media (max-width: 767.98px) {
+  .gallery-list-card {
+    flex-direction: column;
+    gap: 0;
+  }
+  .gallery-list-card .museum-card-img-wrap {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+
+.view-toggle-btn.active {
+  background: var(--hl-gold) !important;
+  color: #0B0B0F !important;
+  border-color: var(--hl-gold) !important;
+}

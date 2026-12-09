@@ -1,0 +1,165 @@
+{
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "results": [
+    {
+      "id": 1,
+      "name": "Open homepage and navigate to gallery",
+      "passed": true,
+      "details": "Stats artifacts=35"
+    },
+    {
+      "id": 2,
+      "name": "Search for an artifact (\"Hampi\")",
+      "passed": true,
+      "details": "Showing 5 of 35 documented exhibits"
+    },
+    {
+      "id": 3,
+      "name": "Apply multiple artifact filters simultaneously",
+      "passed": true,
+      "details": "Showing 4 of 35 documented exhibits"
+    },
+    {
+      "id": 4,
+      "name": "Open artifact spotlight modal",
+      "passed": true,
+      "details": "Indus Valley \"Pashupati\" Steatite Seal Impression"
+    },
+    {
+      "id": 5,
+      "name": "Zoom artifact image in modal",
+      "passed": true,
+      "details": "Zoom=135%"
+    },
+    {
+      "id": 6,
+      "name": "Play and stop audio guide in modal",
+      "passed": true,
+      "details": "speechSynthesis=true"
+    },
+    {
+      "id": 7,
+      "name": "Bookmark artifact & persist across refresh",
+      "passed": true,
+      "details": "1 Saved"
+    },
+    {
+      "id": 8,
+      "name": "Navigate through historical timeline",
+      "passed": true,
+      "details": "Era 2 of 12"
+    },
+    {
+      "id": 9,
+      "name": "Explore a dynasty and associated artifacts",
+      "passed": true,
+      "details": "Hoysala Empire"
+    },
+    {
+      "id": 10,
+      "name": "Enter 3D Virtual Museum",
+      "passed": true,
+      "details": "WebGL Three.js rendered"
+    },
+    {
+      "id": 11,
+      "name": "Move through exhibition rooms",
+      "passed": true,
+      "details": "Room=Vijayanagara Empire"
+    },
+    {
+      "id": 12,
+      "name": "Interact with an exhibit in 3D museum",
+      "passed": true,
+      "details": "Drawer visible=true"
+    },
+    {
+      "id": 13,
+      "name": "Select valid museum visit date",
+      "passed": true,
+      "details": "Date=2026-12-09"
+    },
+    {
+      "id": 14,
+      "name": "Select available time slot",
+      "passed": true,
+      "details": "9:00 AM – 10:30 AM\n              40 seats left\n            \n"
+    },
+    {
+      "id": 15,
+      "name": "Choose ticket quantities",
+      "passed": true,
+      "details": "Total=₹250"
+    },
+    {
+      "id": 16,
+      "name": "Verify automatic price calculation",
+      "passed": true,
+      "details": "Expected ₹250, got ₹250"
+    },
+    {
+      "id": 17,
+      "name": "Reject invalid visitor information",
+      "passed": true,
+      "details": "Validation alert shown"
+    },
+    {
+      "id": 18,
+      "name": "Generate booking confirmation",
+      "passed": true,
+      "details": "Booking ID created"
+    },
+    {
+      "id": 19,
+      "name": "Generate and display QR ticket",
+      "passed": true,
+      "details": "QR elements=2"
+    },
+    {
+      "id": 20,
+      "name": "Reopen booking in My Tickets after refresh",
+      "passed": true,
+      "details": "Persisted in LocalStorage"
+    },
+    {
+      "id": 21,
+      "name": "Cancel booking and verify restored capacity",
+      "passed": true,
+      "details": "Capacity restored to 40/40"
+    },
+    {
+      "id": 22,
+      "name": "Complete heritage quiz",
+      "passed": true,
+      "details": "4 / 5 (80%)"
+    },
+    {
+      "id": 23,
+      "name": "Verify accurate quiz scoring",
+      "passed": true,
+      "details": "Expected 4/5 (80%), got 4 / 5 (80%)"
+    },
+    {
+      "id": 24,
+      "name": "Test theme switching and persistence",
+      "passed": true,
+      "details": "Theme=light"
+    },
+    {
+      "id": 25,
+      "name": "Verify mobile navigation & 4 responsive viewports",
+      "passed": true,
+      "details": "Overflows: laptop=false, tablet=false, mobile=false"
+    },
+    {
+      "id": 26,
+      "name": "Test 2D virtual exhibition fallback & audio transcripts",
+      "passed": true,
+      "details": "2D fallback=true, transcriptChars=368"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About HeritageLens — Case Study &amp; Documentation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heritagelens-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="hlPreloader" class="hl-preloader" aria-hidden="true"><div class="hl-preloader-ring"></div></div>
+  <div id="hl-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-eyebrow">University Web Development Case Study</div>
+        <h1 class="display-5 font-display mb-2">About HeritageLens</h1>
+        <p class="section-subtitle mb-0">
+          Experience History Beyond Time &mdash; designed and engineered by <strong>Sathvik B H</strong> as a pure client-side regional museum platform celebrating Karnataka and Indian cultural heritage.
+        </p>
+      </div>
+    </section>
+
+    <section class="museum-section pt-4">
+      <div class="container">
+        <div class="row g-4 mb-5">
+          <div class="col-lg-6">
+            <div class="p-4 rounded h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <h2 class="h4 font-display mb-3">Problem Statement &amp; Solution</h2>
+              <p class="small">
+                Regional archaeological museums often struggle with low youth engagement and rely on static printed brochures that leave visitors without deep historical context, chronological clarity, or convenient online entry slot booking.
+              </p>
+              <p class="small mb-0">
+                <strong>HeritageLens</strong> solves this with a zero-backend, static-hostable platform featuring multi-filter artifact discovery, a Three.js 3D Virtual Museum with 2D fallback, Web Speech audio narration, an interactive historical timeline, a simulated QR ticket booking engine, and gamified heritage quizzes backed by LocalStorage.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="p-4 rounded h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <h2 class="h4 font-display mb-3">Technology Stack (100% Client-Side)</h2>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="museum-badge">HTML5 Semantic</span>
+                <span class="museum-badge">CSS3 &amp; Custom Properties</span>
+                <span class="museum-badge">Vanilla JS ES6+</span>
+                <span class="museum-badge">Bootstrap 5</span>
+                <span class="museum-badge">Three.js WebGL</span>
+                <span class="museum-badge">GSAP + ScrollTrigger</span>
+                <span class="museum-badge">Lucide Icons</span>
+                <span class="museum-badge">Web Speech API</span>
+                <span class="museum-badge">QRCode.js</span>
+                <span class="museum-badge">LocalStorage</span>
+              </div>
+              <p class="small text-muted mb-0">
+                Built without React, Angular, Vue, backend servers, or paid APIs—ready for immediate deployment on GitHub Pages or Netlify.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LocalStorage Management & Demo Reset -->
+        <div class="p-4 rounded mb-4" style="background:var(--bg-surface);border:1px solid var(--border-strong);">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+              <h2 class="h5 font-display mb-1">Demonstration Data &amp; Storage Reset</h2>
+              <p class="small text-muted mb-0">
+                All bookings, slot capacities, bookmarked artifacts, quiz scores, badges, and viewing theme preferences are persisted locally in your browser under <code>heritagelens_state_v1</code>.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <button type="button" id="resetDemoDataBtn" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#confirmResetModal">
+                <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> Reset Demonstration Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="modal fade hl-modal" id="confirmResetModal" tabindex="-1" aria-labelledby="confirmResetLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title font-display" id="confirmResetLabel">Confirm Reset Demonstration Data</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">
+          This will permanently clear all locally saved bookings, restored slot capacities, bookmarked artifacts, quiz scores, and badges in this browser. Are you sure?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-museum-outline py-1 px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="confirmResetExecBtn" class="btn btn-danger">Yes, Reset All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hl-footer-mount"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="data/museum-config.js"></script>
+  <script src="data/artifacts.js"></script>
+  <script src="data/dynasties.js"></script>
+  <script src="data/timeline.js"></script>
+  <script src="data/exhibitions.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('confirmResetExecBtn').addEventListener('click', () => {
+        HLStorage.resetAll();
+        HLUI.applyTheme('dark');
+        bootstrap.Modal.getInstance(document.getElementById('confirmResetModal')).hide();
+        HLUI.showToast('All demonstration LocalStorage data has been reset', 'check-circle');
+      });
+    });
+  </script>
+</body>
+</html>
