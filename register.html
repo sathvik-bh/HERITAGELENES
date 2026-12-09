@@ -164,9 +164,9 @@
             document.getElementById('regOtpTarget').textContent = registeredEmail;
             showAlert(res.emailSent ? 'alert-success' : 'alert-warning', res.message);
           } else {
-            // Account activated directly because domain email service isn't onboarded yet
+            // Account activated directly because email provider isn't configured yet
             showAlert('alert-info', res.message);
-            setTimeout(() => { window.location.href = 'booking.html'; }, 1800);
+            setTimeout(() => { window.location.href = 'index.html'; }, 1200);
           }
         } catch (err) {
           showAlert('alert-danger', 'Network error reaching Cloudflare Worker API.');

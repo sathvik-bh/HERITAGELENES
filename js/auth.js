@@ -33,6 +33,15 @@ window.HLAuth = (function () {
     localStorage.removeItem(AUTH_KEY);
   }
 
+  // Enforce Register-first gate on all museum pages (except login.html & register.html)
+  (function enforceAuthGate() {
+    const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (page === 'login.html' || page === 'register.html') return;
+    if (!loadSession()) {
+      window.location.replace('register.html');
+    }
+  })();
+
   async function apiFetch(path, options = {}) {
     const sess = loadSession();
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };

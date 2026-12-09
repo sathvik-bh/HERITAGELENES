@@ -76,6 +76,20 @@ async function run() {
   });
 
   try {
+    // 0. Verify Register-first gate redirects unauthenticated root visit to register.html
+    await page.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle' });
+    const redirectedToRegister = page.url().includes('register.html');
+    record(0, 'Redirect unauthenticated visitor to register.html first', redirectedToRegister, page.url());
+
+    // Set authenticated session in LocalStorage to test all 26 museum workflows
+    await page.evaluate(() => {
+      localStorage.setItem('heritagelens_auth_v1', JSON.stringify({
+        token: 'e2e-test-session',
+        user: { id: 'e2e-user', fullName: 'Sathvik B H', email: 'sathvik@example.com', phone: '9876543210', isVerified: true },
+        savedAt: Date.now()
+      }));
+    });
+
     // 1. Open Homepage & Navigate to Gallery
     await page.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(700);

@@ -142,7 +142,29 @@ async function sendTransactionalEmail(env, { to, subject, html, text, kind }) {
     }
   }
 
-  // 2. Optional Brevo free transactional relay secret (no custom domain required)
+  // 2. Optional Google Apps Script free Gmail relay webhook (no custom domain needed)
+  if (env.GMAIL_WEBHOOK_URL) {
+    try {
+      const res = await fetch(env.GMAIL_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ to, subject, html, text, senderName })
+      });
+      if (!res.ok) throw new Error(`Gmail webhook HTTP ${res.status}`);
+      await env.DB.prepare(
+        'INSERT INTO email_logs (id, to_email, subject, kind, status, provider, error_msg, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+      ).bind(logId, to, subject, kind, 'sent', 'gmail-webhook', null, now).run();
+      return { sent: true, provider: 'gmail-webhook', messageId: logId };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      await env.DB.prepare(
+        'INSERT INTO email_logs (id, to_email, subject, kind, status, provider, error_msg, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+      ).bind(logId, to, subject, kind, 'failed', 'gmail-webhook', msg, now).run();
+      return { sent: false, provider: 'gmail-webhook', error: msg };
+    }
+  }
+
+  // 3. Optional Brevo free transactional relay secret (no custom domain required)
   if (env.BREVO_API_KEY && senderEmail) {
     try {
       const res = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -268,12 +290,12 @@ export default {
     try {
       if (request.method === 'GET' && path === '/api/health') {
         const senderConfigured = Boolean(env.SENDER_EMAIL && env.SENDER_EMAIL.trim());
-        const emailMode = env.EMAIL && senderConfigured ? 'cloudflare-email-service' : (env.BREVO_API_KEY && senderConfigured ? 'brevo' : 'domain-onboarding-required');
+        const emailMode = env.EMAIL && senderConfigured ? 'cloudflare-email-service' : (env.GMAIL_WEBHOOK_URL ? 'gmail-webhook' : (env.BREVO_API_KEY && senderConfigured ? 'brevo' : 'domain-onboarding-required'));
         return jsonResponse(request, env, {
           ok: true,
           service: 'heritagelens-api',
           database: 'd1-connected',
-          emailConfigured: senderConfigured,
+          emailConfigured: senderConfigured || Boolean(env.GMAIL_WEBHOOK_URL),
           emailMode
         });
       }

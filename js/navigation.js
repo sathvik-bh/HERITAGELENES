@@ -201,7 +201,7 @@ window.HLUI = (function () {
       logoutBtn.addEventListener('click', async () => {
         await window.HLAuth.logout();
         showToast('Signed out of HeritageLens', 'log-out');
-        setTimeout(() => window.location.reload(), 300);
+        setTimeout(() => window.location.replace('login.html'), 300);
       });
     }
   }
