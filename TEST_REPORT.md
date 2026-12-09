@@ -1,9 +1,9 @@
 # HeritageLens — Test Report
 
-**Test Date:** 2026-12-08
+**Test Date:** 2026-12-09
 **Test Runner:** Playwright Core (`tests/e2e-verify.js`) driving Google Chrome Headless (SwiftShader WebGL enabled)
 **Server:** Local Node.js static HTTP server serving project root (`http://127.0.0.1:<ephemeral-port>`)
-**Final Post-Edit Result:** **26 / 26 Mandatory Workflows Passed** | **Console Errors:** 0 | **Page Errors:** 0 | **Gallery Broken Images:** 0
+**Final Post-Edit Result:** **27 / 27 Mandatory Workflows Passed** | **Console Errors:** 0 | **Page Errors:** 0 | **Gallery Broken Images:** 0
 
 ---
 
@@ -22,6 +22,7 @@
 
 | # | Workflow | Observed Result | Status |
 |---|---|---|---|
+| 0 | Unauthenticated root visit redirects to Register first | Redirected `/` → `register.html` before opening main page | PASS |
 | 1 | Open homepage and navigate to gallery | `Stats artifacts=35`; navigated to `gallery.html`; `Gallery broken images: 0` | PASS |
 | 2 | Search for an artifact (`Hampi`) | `Showing 5 of 35 documented exhibits` | PASS |
 | 3 | Apply multiple artifact filters simultaneously | Dynasty=`Hoysala Empire` + Material=`Chloritic Schist` → `Showing 4 of 35 documented exhibits` | PASS |
