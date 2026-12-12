@@ -9,7 +9,7 @@
       "id": 0,
       "name": "Redirect unauthenticated visitor to register.html first",
       "passed": true,
-      "details": "http://127.0.0.1:55733/register.html"
+      "details": "http://127.0.0.1:61850/register.html"
     },
     {
       "id": 1,
