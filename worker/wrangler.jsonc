@@ -29,7 +29,7 @@
     }
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "https://heritagelens.pages.dev,http://127.0.0.1,http://localhost",
+    "ALLOWED_ORIGINS": "https://heritagelens.pages.dev,http://127.0.0.1,http://localhost,https://localhost,http://[::1]",
     "SENDER_NAME": "HeritageLens Museum"
     // Set SENDER_EMAIL after onboarding your custom domain in Cloudflare Email Service, e.g.:
     // "SENDER_EMAIL": "noreply@yourdomain.com"

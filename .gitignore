@@ -13,3 +13,6 @@ __pycache__/
 *.pyc
 tmp/
 temp/
+
+# Local AI development skills
+.agents/

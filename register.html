@@ -83,8 +83,9 @@
           </form>
 
           <hr class="my-4" style="border-color:var(--border-subtle);">
-          <div class="text-center small">
-            Already registered? <a href="login.html" class="fw-semibold">Sign In Here &rarr;</a>
+          <div class="text-center small d-grid gap-2">
+            <div>Already registered? <a href="login.html" class="fw-semibold">Sign In Here &rarr;</a></div>
+            <div class="text-muted">Browsing does not require an account &mdash; <a href="index.html" class="fw-semibold">Continue as Guest &rarr;</a></div>
           </div>
         </div>
       </div>
@@ -120,7 +121,11 @@
       try {
         const health = await HLAuth.checkHealth();
         if (health.ok && !health.emailConfigured) {
-          healthBanner.innerHTML = '<strong>Cloudflare Email Service Setup Pending:</strong> User registration &amp; D1 database are active, but sending real emails requires onboarding your domain in <em>Cloudflare Dashboard &rarr; Compute &amp; AI &rarr; Email Service</em> and configuring <code>SENDER_EMAIL</code> on <code>heritagelens-api</code>.';
+          healthBanner.innerHTML = '<strong>Cloudflare Email Service Setup Pending:</strong> Optional visitor accounts &amp; D1 database are active, but sending verification emails requires configuring <code>SENDER_EMAIL</code> on <code>heritagelens-api</code>.';
+          healthBanner.classList.remove('d-none');
+        } else if (!health.ok) {
+          healthBanner.className = 'alert alert-warning small mb-4';
+          healthBanner.innerHTML = '<strong>Optional Account Service Unavailable:</strong> ' + HLUI.escapeHtml(health.error || 'Could not reach API.') + ' You can <a href="index.html" class="alert-link">explore all museum exhibits &amp; book guest passes</a> without registering.';
           healthBanner.classList.remove('d-none');
         }
       } catch {}
@@ -169,7 +174,7 @@
             setTimeout(() => { window.location.href = 'index.html'; }, 1200);
           }
         } catch (err) {
-          showAlert('alert-danger', 'Network error reaching Cloudflare Worker API.');
+          showAlert('alert-danger', 'Unable to reach Cloudflare Worker API right now. You may continue exploring HeritageLens as a guest.');
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Create Account & Send Verification Email';

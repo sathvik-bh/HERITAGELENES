@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `;
-    const qrPayload = `HL|${b.bookingId}|${b.visitDate}|${b.slotId}|${b.totalVisitors}|${status}`;
+    const qrPayload = b.qrPayload || `HL|${b.bookingId}|${b.visitDate}|${b.slotId}|${b.totalVisitors}|${status}`;
     const qrTarget = document.getElementById('modalQrMount');
     if (window.QRCode && qrTarget) {
       new QRCode(qrTarget, {
@@ -142,6 +142,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const id = cancelBtn.dataset.cancelTicket;
       const res = HLStorage.cancelBooking(id);
       if (res.ok) {
+        if (window.HLAuth && res.booking && res.booking.manageToken) {
+          window.HLAuth.cancelGuestBooking(id, res.booking.manageToken).catch(() => {});
+        }
         HLUI.showToast(`Cancelled ${id} and restored ${res.booking.totalVisitors} seat(s) to slot capacity`, 'rotate-ccw');
         render();
       } else {
@@ -169,11 +172,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!activeModalBooking) return;
       emailPassBtn.disabled = true;
       try {
-        const res = await window.HLAuth.sendTicketEmail(activeModalBooking);
+        const res = await window.HLAuth.sendTicketEmail(activeModalBooking, activeModalBooking.manageToken);
         if (res.emailSent) {
           HLUI.showToast(`Ticket emailed to ${activeModalBooking.visitorEmail}`, 'mail');
         } else {
-          HLUI.showToast(res.emailError || 'Domain onboarding required for Cloudflare Email Service', 'alert-circle');
+          HLUI.showToast(res.error || res.emailError || 'Domain onboarding required for Cloudflare Email Service', 'alert-circle');
         }
       } catch {
         HLUI.showToast('Unable to reach email service right now', 'alert-circle');

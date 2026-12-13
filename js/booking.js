@@ -227,8 +227,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
-    // QR Code contains ONLY compact demonstration booking metadata (never personal phone/email)
-    const qrPayload = `HL|${b.bookingId}|${b.visitDate}|${b.slotId}|${b.totalVisitors}`;
+    // QR Code uses server-verified payload when available, otherwise compact local pass metadata
+    const qrPayload = b.qrPayload || `HL|${b.bookingId}|${b.visitDate}|${b.slotId}|${b.totalVisitors}`;
     const qrTarget = document.getElementById('bookingQrMount');
     if (window.QRCode && qrTarget) {
       new QRCode(qrTarget, {
@@ -354,16 +354,17 @@ document.addEventListener('DOMContentLoaded', () => {
     syncStepUI();
   });
 
-  document.getElementById('confirmBookingBtn').addEventListener('click', () => {
+  document.getElementById('confirmBookingBtn').addEventListener('click', async () => {
     const termsChk = document.getElementById('bookingTermsCheck');
     if (!termsChk.checked) {
       HLUI.showToast('Please acknowledge the demonstration terms before confirming', 'alert-circle');
       return;
     }
+    const confirmBtn = document.getElementById('confirmBookingBtn');
     const { visitors, amount } = getTotals();
     const randCode = Math.floor(1000 + Math.random() * 9000);
     const datePart = state.visitDate.replace(/-/g, '');
-    const bookingObj = {
+    let bookingObj = {
       bookingId: `HL-${datePart}-${randCode}`,
       createdAt: new Date().toISOString(),
       visitDate: state.visitDate,
@@ -378,36 +379,63 @@ document.addEventListener('DOMContentLoaded', () => {
       status: 'confirmed'
     };
 
-    const res = HLStorage.createBooking(bookingObj);
-    if (!res.ok) {
-      HLUI.showToast(res.error, 'alert-circle');
-      return;
-    }
-    state.confirmedBooking = res.booking;
-    currentStep = 6;
-    syncStepUI();
-    HLUI.showToast(`Confirmed Demo Ticket ${bookingObj.bookingId}`, 'check-circle');
-
-    // Attempt real confirmation email via Cloudflare Worker + Email Service
-    if (window.HLAuth) {
-      const emailBanner = document.getElementById('bookingEmailStatusBanner');
-      if (emailBanner) {
-        emailBanner.className = 'alert alert-info small mb-4 no-print';
-        emailBanner.textContent = `Sending confirmation email to ${bookingObj.visitorEmail}...`;
-        emailBanner.classList.remove('d-none');
-        window.HLAuth.sendTicketEmail(bookingObj).then(mailRes => {
-          if (mailRes.emailSent) {
-            emailBanner.className = 'alert alert-success small mb-4 no-print';
-            emailBanner.textContent = `Confirmation email delivered to ${bookingObj.visitorEmail} via ${mailRes.provider}.`;
-          } else {
-            emailBanner.className = 'alert alert-warning small mb-4 no-print';
-            emailBanner.textContent = mailRes.emailError || 'Real email delivery requires onboarding your sending domain in Cloudflare Email Service.';
-          }
-        }).catch(() => {
-          emailBanner.className = 'alert alert-warning small mb-4 no-print';
-          emailBanner.textContent = 'Could not reach email service endpoint right now. Your ticket is saved in My Tickets.';
+    if (confirmBtn) confirmBtn.disabled = true;
+    try {
+      // Try Cloudflare Worker guest/authenticated booking endpoint first when available
+      if (window.HLAuth && typeof window.HLAuth.createGuestBooking === 'function') {
+        const apiRes = await window.HLAuth.createGuestBooking({
+          visitDate: state.visitDate,
+          slotId: state.slotId,
+          quantities: { ...state.quantities },
+          visitorName: state.visitorName,
+          visitorEmail: state.visitorEmail,
+          visitorPhone: state.visitorPhone
         });
+        if (apiRes.ok && apiRes.booking) {
+          bookingObj = {
+            ...apiRes.booking,
+            manageToken: apiRes.manageToken || null,
+            syncedBackend: true
+          };
+        } else if (apiRes.status === 400 || apiRes.status === 409) {
+          HLUI.showToast(apiRes.error || 'Booking validation failed.', 'alert-circle');
+          return;
+        }
       }
+
+      const res = HLStorage.createBooking(bookingObj);
+      if (!res.ok) {
+        HLUI.showToast(res.error, 'alert-circle');
+        return;
+      }
+      state.confirmedBooking = res.booking;
+      currentStep = 6;
+      syncStepUI();
+      HLUI.showToast(`Confirmed Digital Ticket ${res.booking.bookingId}`, 'check-circle');
+
+      // Attempt optional confirmation email via Cloudflare Worker + Email Service
+      if (window.HLAuth) {
+        const emailBanner = document.getElementById('bookingEmailStatusBanner');
+        if (emailBanner) {
+          emailBanner.className = 'alert alert-info small mb-4 no-print';
+          emailBanner.textContent = `Sending confirmation email to ${res.booking.visitorEmail}...`;
+          emailBanner.classList.remove('d-none');
+          window.HLAuth.sendTicketEmail(res.booking, res.booking.manageToken).then(mailRes => {
+            if (mailRes.emailSent) {
+              emailBanner.className = 'alert alert-success small mb-4 no-print';
+              emailBanner.textContent = `Confirmation email delivered to ${res.booking.visitorEmail} via ${mailRes.provider}.`;
+            } else {
+              emailBanner.className = 'alert alert-warning small mb-4 no-print';
+              emailBanner.textContent = mailRes.emailError || 'Confirmation pass saved locally in My Tickets (email delivery requires domain onboarding).';
+            }
+          }).catch(() => {
+            emailBanner.className = 'alert alert-warning small mb-4 no-print';
+            emailBanner.textContent = 'Email service unavailable right now. Your digital pass is saved locally in My Tickets.';
+          });
+        }
+      }
+    } finally {
+      if (confirmBtn) confirmBtn.disabled = false;
     }
   });
 

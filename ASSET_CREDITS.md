@@ -41,3 +41,32 @@ All historical photographs and artifact images in HeritageLens are sourced from 
 | hero-bg | backgrounds/hero-hampi.jpg | File:Hampi - Vittala Temple - Side Gopuram.jpg | Ingo Mehling | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hampi_-_Vittala_Temple_-_Side_Gopuram.jpg |
 | hero-sculpt | backgrounds/hero-belur.jpg | File:Sala fighting the Tiger (The Hoysala Emblem), East entrance, Chennakesava temple, Belur 03.jpg | Rohit14400 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sala_fighting_the_Tiger_(The_Hoysala_Emblem),_East_entrance,_Chennakesava_temple,_Belur_03.jpg |
 | art-35 | artifacts/harappan-pottery.jpg | File:Harappan face (Indus Valley).jpg | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:Harappan_face_(Indus_Valley).jpg |
+
+---
+
+## Sideways Reel Derivatives (`assets/reel/`)
+
+The uniform `3:4` (`840×1120`) WebP exhibition cards below are cropped/converted derivatives of the historically documented Wikimedia Commons photographs listed above, preserving their original attributions and licenses:
+
+| ID | Local Reel File | Source Artifact | Author / Attribution | License |
+|---|---|---|---|---|
+| art-01 | reel/art-01.webp | art-01 (`sarnath-lion-capital.jpg`) | lisa bat | CC BY 2.0 |
+| art-02 | reel/art-02.webp | art-02 (`maski-edict.jpg`) | Lettering: Abhatnagar2; Photograph: Ashok.tapase | CC BY-SA 3.0 |
+| art-07 | reel/art-07.webp | art-07 (`gupta-gold-coin.jpg`) | Mitresh66 | CC BY-SA 4.0 |
+| art-08 | reel/art-08.webp | art-08 (`halmidi-inscription.jpg`) | Dineshkannambadi at en.wikipedia | CC BY-SA 3.0 |
+| art-10 | reel/art-10.webp | art-10 (`badami-nataraja.jpg`) | Dey.sandip | CC BY 3.0 |
+| art-12 | reel/art-12.webp | art-12 (`pattadakal-virupaksha.jpg`) | Sachin Ravikumar | CC BY-SA 4.0 |
+
+---
+
+## Artistic Reconstructions (`assets/layers/` & `assets/film/`)
+
+Distinct from the historically documented Wikimedia Commons photographs above, the following visual sequences are **artistic digital reconstructions** inspired by Vijayanagara (Hampi) and Hoysala architectural forms, created specifically for HeritageLens 2.0:
+
+| Directory | Format / Dimensions | Purpose | Provenance |
+|---|---|---|---|
+| `assets/layers/d/` (`sky`, `horizon`, `monument`, `sunbeam`, `arch`, `ground`) | WebP (`1600×900`) | 6-layer desktop parallax hero stage | Artistic reconstruction (AI-assisted digital composition, HeritageLens 2.0) |
+| `assets/layers/m/` (`sky`, `horizon`, `monument`, `sunbeam`, `arch`, `ground`) | WebP (`900×1600`) | 6-layer mobile parallax hero stage | Artistic reconstruction (AI-assisted digital composition, HeritageLens 2.0) |
+| `assets/film/d/f001.webp`–`f120.webp` | WebP (`1280×720`, 120 frames) | Desktop scroll-scrubbed Vittala Sanctuary sequence | Artistic reconstruction (AI-assisted architectural camera sequence, HeritageLens 2.0) |
+| `assets/film/m/f001.webp`–`f120.webp` | WebP (`540×960`, 120 frames) | Mobile scroll-scrubbed Vittala Sanctuary sequence | Artistic reconstruction (AI-assisted architectural camera sequence, HeritageLens 2.0) |
+

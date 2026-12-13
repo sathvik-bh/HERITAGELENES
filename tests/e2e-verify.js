@@ -76,29 +76,29 @@ async function run() {
   });
 
   try {
-    // 0. Verify Register-first gate redirects unauthenticated root visit to register.html
+    // 0. Verify Public Guest Access (Incognito visitor lands on index.html directly with NO auth redirect)
     await page.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle' });
-    const redirectedToRegister = page.url().includes('register.html');
-    record(0, 'Redirect unauthenticated visitor to register.html first', redirectedToRegister, page.url());
+    await page.waitForFunction(() => document.getElementById('stPreloader')?.classList.contains('is-done'), { timeout: 4000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    const stayedOnHome = !page.url().includes('register.html') && !page.url().includes('login.html');
+    const heroVisible = await page.locator('#stHeroStage h1').isVisible();
+    const hasProminentSignIn = (await page.locator('nav a[href="login.html"].btn-museum-outline').count()) > 0;
+    const hasDiscreetProfileIcon = (await page.locator('nav button[aria-label*="Visitor Profile"]').count()) > 0;
+    const hasFooterAccountLink = (await page.locator('footer a[href="login.html"]').count()) > 0;
+    record(
+      0,
+      'Public guest landing on homepage without auth redirect',
+      stayedOnHome && heroVisible && !hasProminentSignIn && hasDiscreetProfileIcon && hasFooterAccountLink,
+      `url=${page.url()} hero=${heroVisible} profileIcon=${hasDiscreetProfileIcon} footerAuth=${hasFooterAccountLink}`
+    );
 
-    // Set authenticated session in LocalStorage to test all 26 museum workflows
-    await page.evaluate(() => {
-      localStorage.setItem('heritagelens_auth_v1', JSON.stringify({
-        token: 'e2e-test-session',
-        user: { id: 'e2e-user', fullName: 'Sathvik B H', email: 'sathvik@example.com', phone: '9876543210', isVerified: true },
-        savedAt: Date.now()
-      }));
-    });
-
-    // 1. Open Homepage & Navigate to Gallery
-    await page.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(700);
+    // 1. Open Homepage & Navigate to Gallery (as unauthenticated guest)
     await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '01-home-desktop.png') });
     const statsCount = await page.locator('#statTotalArtifacts').textContent();
     await page.click('a[href="gallery.html"].btn-museum-gold');
     await page.waitForURL('**/gallery.html');
     await page.waitForTimeout(400);
-    record(1, 'Open homepage and navigate to gallery', page.url().includes('gallery.html') && Number(statsCount) >= 30, `Stats artifacts=${statsCount}`);
+    record(1, 'Open homepage and navigate to gallery as guest', page.url().includes('gallery.html') && Number(statsCount) >= 30, `Stats artifacts=${statsCount}`);
 
     // Verify all gallery images loaded properly
     const brokenImages = await page.evaluate(() => {
@@ -273,7 +273,8 @@ async function run() {
     await page.click('#hlThemeToggle');
     const lightTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForTimeout(700);
+    await page.waitForFunction(() => document.getElementById('stPreloader')?.classList.contains('is-done'), { timeout: 4000 }).catch(() => {});
+    await page.waitForTimeout(500);
     const persistedTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
     await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '09-home-light-mode.png') });
     record(24, 'Test theme switching and persistence', lightTheme === 'light' && persistedTheme === 'light', `Theme=${persistedTheme}`);
@@ -309,10 +310,43 @@ async function run() {
     const transcriptLen = (await page.locator('#audioNowTranscript').textContent() || '').length;
     record(26, 'Test 2D virtual exhibition fallback & audio transcripts', fallback2dVis && transcriptLen > 40, `2D fallback=${fallback2dVis}, transcriptChars=${transcriptLen}`);
 
-    // Check remaining pages load cleanly (exhibitions, visitor-info, about)
-    for (const pg of ['exhibitions.html', 'visitor-info.html', 'about.html']) {
+    // 27. Verify all public pages load without login & optional login/register stay accessible
+    const publicPages = [
+      'index.html', 'gallery.html', 'virtual-museum.html', 'timeline.html',
+      'dynasties.html', 'exhibitions.html', 'audio-guide.html', 'quiz.html',
+      'collection.html', 'booking.html', 'my-tickets.html', 'visitor-info.html', 'about.html'
+    ];
+    let allPublicOk = true;
+    for (const pg of publicPages) {
       await page.goto(`${baseUrl}/${pg}`, { waitUntil: 'networkidle' });
+      if (page.url().includes('register.html') || page.url().includes('login.html')) allPublicOk = false;
     }
+    await page.goto(`${baseUrl}/login.html`, { waitUntil: 'networkidle' });
+    const loginGuestLink = (await page.locator('a[href="index.html"]').count()) > 0;
+    await page.goto(`${baseUrl}/register.html`, { waitUntil: 'networkidle' });
+    const regGuestLink = (await page.locator('a[href="index.html"]').count()) > 0;
+    record(27, 'All public pages load without login & auth stays optional', allPublicOk && loginGuestLink && regGuestLink, `publicPages=${publicPages.length} guestLinks=${loginGuestLink && regGuestLink}`);
+
+    // 28. Verify Cloudflare Worker CORS for localhost/127.0.0.1 & protected /api/auth/me stays 401
+    const apiBase = await page.evaluate(() => window.HLAuth.getApiBase());
+    const healthRes = await fetch(`${apiBase}/api/health`, { headers: { Origin: baseUrl } });
+    const healthJson = await healthRes.json().catch(() => ({}));
+    const meRes = await fetch(`${apiBase}/api/auth/me`, { headers: { Origin: baseUrl } });
+    const acao = healthRes.headers.get('access-control-allow-origin');
+    record(28, 'Worker CORS localhost support & protected endpoint security', healthRes.ok && healthJson.ok && acao === baseUrl && meRes.status === 401, `health=${healthRes.status} acao=${acao} me=${meRes.status}`);
+
+    // 29. Verify public browsing & booking still work when backend API is unavailable
+    const offlineCtx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const offlinePage = await offlineCtx.newPage();
+    const offlinePageErrors = [];
+    offlinePage.on('pageerror', e => offlinePageErrors.push(e.message));
+    await offlinePage.route('**/api/**', route => route.abort());
+    await offlinePage.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle' });
+    await offlinePage.goto(`${baseUrl}/gallery.html`, { waitUntil: 'networkidle' });
+    await offlinePage.goto(`${baseUrl}/booking.html`, { waitUntil: 'networkidle' });
+    const offlineBookingLoaded = await offlinePage.locator('#bookingDateInput').isVisible();
+    await offlineCtx.close();
+    record(29, 'Public browsing works when backend is unavailable', offlineBookingLoaded && offlinePageErrors.length === 0, `offlinePageErrors=${offlinePageErrors.length}`);
 
   } finally {
     await browser.close();

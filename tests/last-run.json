@@ -1,19 +1,19 @@
 {
-  "total": 27,
-  "passed": 27,
+  "total": 30,
+  "passed": 30,
   "failed": 0,
   "consoleErrors": [],
   "pageErrors": [],
   "results": [
     {
       "id": 0,
-      "name": "Redirect unauthenticated visitor to register.html first",
+      "name": "Public guest landing on homepage without auth redirect",
       "passed": true,
-      "details": "http://127.0.0.1:61850/register.html"
+      "details": "url=http://127.0.0.1:62597/index.html hero=true profileIcon=true footerAuth=true"
     },
     {
       "id": 1,
-      "name": "Open homepage and navigate to gallery",
+      "name": "Open homepage and navigate to gallery as guest",
       "passed": true,
       "details": "Stats artifacts=35"
     },
@@ -87,7 +87,7 @@
       "id": 13,
       "name": "Select valid museum visit date",
       "passed": true,
-      "details": "Date=2026-12-10"
+      "details": "Date=2026-12-15"
     },
     {
       "id": 14,
@@ -166,6 +166,24 @@
       "name": "Test 2D virtual exhibition fallback & audio transcripts",
       "passed": true,
       "details": "2D fallback=true, transcriptChars=368"
+    },
+    {
+      "id": 27,
+      "name": "All public pages load without login & auth stays optional",
+      "passed": true,
+      "details": "publicPages=13 guestLinks=true"
+    },
+    {
+      "id": 28,
+      "name": "Worker CORS localhost support & protected endpoint security",
+      "passed": true,
+      "details": "health=200 acao=http://127.0.0.1:62597 me=401"
+    },
+    {
+      "id": 29,
+      "name": "Public browsing works when backend is unavailable",
+      "passed": true,
+      "details": "offlinePageErrors=0"
     }
   ]
 }

@@ -3,105 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0B0F">
   <title>HeritageLens — Discover the Past. Experience the Heritage.</title>
   <meta name="description" content="HeritageLens is a regional digital museum and cultural artifact virtual guide showcasing Karnataka and Indian historical artifacts, 3D virtual galleries, audio guides, and timed entry booking.">
-  <script>
-    (function(){try{var s=JSON.parse(localStorage.getItem('heritagelens_auth_v1')||'null');if(!s||!s.token||!s.user)window.location.replace('register.html');}catch(e){window.location.replace('register.html');}})();
-  </script>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="icon" type="image/svg+xml" href="assets/icons/heritagelens-logo.svg">
+
+  <!-- Preload first-paint hero layers -->
+  <link rel="preload" as="image" href="assets/layers/d/sky.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/layers/d/monument.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/layers/m/sky.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/layers/m/monument.webp" media="(max-width: 767px)" fetchpriority="high">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5 -->
+  <!-- Bootstrap 5 & Lenis -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/lenis@1.3.11/dist/lenis.css" rel="stylesheet">
 
   <!-- HeritageLens Styles -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/scrolltide-home.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
-  <!-- Museum Preloader -->
-  <div id="hlPreloader" class="hl-preloader" aria-hidden="true">
-    <div class="hl-preloader-ring"></div>
-    <div class="font-display text-uppercase" style="color:#C9A227;letter-spacing:0.22em;font-size:0.85rem;">HeritageLens</div>
+<body id="top">
+  <!-- Curtain Museum Preloader (NAIADE Pattern) -->
+  <div id="stPreloader" class="st-preloader" aria-hidden="true">
+    <div class="st-preloader__inner">
+      <div class="st-preloader__brand">HERITAGELENS</div>
+      <div class="st-preloader__bar"><div id="stPreloaderFill" class="st-preloader__fill"></div></div>
+      <div class="st-preloader__meta">Karnataka &amp; Indian Digital Museum &bull; Entering Sanctuary</div>
+    </div>
   </div>
 
   <div id="hl-header-mount"></div>
 
   <main id="main-content">
-    <!-- 1. Cinematic Hero Section -->
-    <section class="hero-cinematic">
-      <div class="hero-bg-layer" style="background-image:url('assets/images/backgrounds/hero-hampi.jpg');"></div>
-      <div class="hero-vignette"></div>
-      <div class="container position-relative" style="z-index:2;">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-7">
-            <div class="demo-notice-pill mb-3 hero-stagger">
-              <i data-lucide="compass" style="width:14px;height:14px;"></i>
-              <span>Karnataka &amp; Indian Cultural Heritage &bull; Digital Museum Prototype</span>
-            </div>
-            <h1 class="display-4 fw-bold font-display mb-3 hero-stagger" style="line-height:1.14;">
-              History Is Not Just Remembered. <span style="color:#C9A227;">It Is Experienced.</span>
-            </h1>
-            <p class="lead hero-lead mb-4 hero-stagger" style="max-width:600px;">
-              Discover the Past. Experience the Heritage. Explore centuries of Karnataka &amp; Indian sculpture, inscriptions, numismatics, and architecture through interactive 3D halls, audio narration, and simulated timed-entry passes.
-            </p>
-            <div class="d-flex flex-wrap gap-3 hero-stagger">
-              <a href="gallery.html" class="btn-museum-gold">
-                <i data-lucide="image" style="width:18px;height:18px;"></i>
-                <span>Explore Museum</span>
-              </a>
-              <a href="virtual-museum.html" class="btn-museum-outline" style="color:#F5F0E6;">
-                <i data-lucide="box" style="width:18px;height:18px;"></i>
-                <span>Start Virtual Tour</span>
-              </a>
-              <a href="booking.html" class="btn-museum-outline" style="color:#F5F0E6;">
-                <i data-lucide="ticket" style="width:18px;height:18px;"></i>
-                <span>Book Tickets</span>
-              </a>
-            </div>
-          </div>
+    <!-- ACT I: 6-Layer Cinematic Heritage Hero (SELENE Pattern) -->
+    <section id="stHeroStage" class="st-stage st-hero-stage" aria-label="Hampi Vijayanagara Sanctuary">
+      <div class="st-pin st-hero-pin">
+        <div class="st-layer st-layer--sky" data-layer="sky">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/layers/m/sky.webp">
+            <img src="assets/layers/d/sky.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="sync">
+          </picture>
+        </div>
+        <div class="st-layer st-layer--horizon" data-layer="horizon">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/layers/m/horizon.webp">
+            <img src="assets/layers/d/horizon.webp" alt="" aria-hidden="true" decoding="sync">
+          </picture>
+        </div>
+        <div class="st-layer st-layer--monument" data-layer="monument">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/layers/m/monument.webp">
+            <img src="assets/layers/d/monument.webp" alt="Artistic reconstruction of Hampi Vittala Temple courtyard and Stone Chariot at twilight" fetchpriority="high" decoding="sync">
+          </picture>
+        </div>
+        <div class="st-layer" data-layer="sunbeam" style="z-index:3;">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/layers/m/sunbeam.webp">
+            <img src="assets/layers/d/sunbeam.webp" alt="" aria-hidden="true" decoding="sync">
+          </picture>
+        </div>
 
-          <div class="col-lg-5">
-            <div class="hero-arch-frame">
-              <img src="assets/images/backgrounds/hero-belur.jpg" alt="Sala fighting the Tiger Hoysala Emblem sculpture at Chennakesava Temple, Belur">
-              <div class="hero-arch-caption">
-                <div class="small text-uppercase fw-semibold" style="color:#C9A227;letter-spacing:0.12em;">Karnataka Heritage Spotlight</div>
-                <div class="fw-semibold">Hoysala Royal Emblem &bull; Belur (12th Century CE)</div>
-              </div>
-            </div>
+        <div class="st-hero-vignette" aria-hidden="true"></div>
+
+        <!-- Sandwiched Hero Content between Monument & Foreground Arch -->
+        <div class="st-hero-copy">
+          <div class="demo-notice-pill mb-3">
+            <i data-lucide="compass" style="width:14px;height:14px;"></i>
+            <span>Karnataka &amp; Indian Cultural Heritage &bull; Digital Museum</span>
+          </div>
+          <h1 class="st-hero-title">
+            History Is Not Remembered. It Is <em class="st-serif-word">Experienced</em>.
+          </h1>
+          <p class="st-hero-lead">
+            Walk through Vijayanagara stone courtyards, inspect 35 documented monuments and sculptures, listen to narrated transcripts, and step into an interactive 3D museum.
+          </p>
+          <div class="st-hero-actions">
+            <a href="gallery.html" class="btn-museum-gold">
+              <i data-lucide="image" style="width:18px;height:18px;"></i>
+              <span>Explore Museum</span>
+            </a>
+            <a href="virtual-museum.html" class="btn-museum-outline" style="color:#F5F0E6;background:rgba(11,11,15,0.55);backdrop-filter:blur(8px);">
+              <i data-lucide="box" style="width:18px;height:18px;"></i>
+              <span>Start Virtual Tour</span>
+            </a>
+            <a href="booking.html" class="btn-museum-outline" style="color:#F5F0E6;background:rgba(11,11,15,0.55);backdrop-filter:blur(8px);">
+              <i data-lucide="ticket" style="width:18px;height:18px;"></i>
+              <span>Book Tickets</span>
+            </a>
           </div>
         </div>
 
-        <div class="text-center mt-5 pt-2 d-none d-md-block">
-          <a href="#museum-overview" class="text-decoration-none d-inline-flex flex-column align-items-center gap-1" style="color:#D8C3A5;">
-            <span class="small text-uppercase" style="letter-spacing:0.18em;font-size:0.7rem;">Scroll to Enter Galleries</span>
-            <span class="d-inline-flex justify-content-center align-items-start rounded-pill border" style="width:22px;height:36px;border-color:rgba(201,162,39,0.6)!important;padding-top:6px;">
-              <span class="rounded-circle scroll-cue-dot" style="width:4px;height:8px;background:#C9A227;"></span>
-            </span>
-          </a>
+        <div class="st-layer st-layer--arch" data-layer="arch">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/layers/m/arch.webp">
+            <img src="assets/layers/d/arch.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="sync">
+          </picture>
+        </div>
+        <div class="st-layer st-layer--foreground" data-layer="ground">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/layers/m/ground.webp">
+            <img src="assets/layers/d/ground.webp" alt="" aria-hidden="true" decoding="sync">
+          </picture>
+          <div class="st-apron" aria-hidden="true"></div>
+        </div>
+
+        <canvas id="stDustCanvas" class="st-dust-canvas" aria-hidden="true"></canvas>
+
+        <!-- Telemetry HUD -->
+        <div class="st-hud st-mono" aria-hidden="true">
+          <div class="st-hud__brackets"></div>
+          <div class="st-hud__tl">
+            <div id="stHudEra">3300 BCE</div>
+            <div class="st-hud__sub">Chronological Index</div>
+          </div>
+          <div class="st-hud__tr">
+            <div>Sun Elev <span id="stHudElev" style="color:#E2C04D;">4.2°</span></div>
+            <div class="st-hud__sub">Vijayanagara Twilight</div>
+          </div>
+          <div class="st-hud__bl">15.3350° N &middot; 76.4600° E &middot; Hampi Reconstruction</div>
+          <div class="st-hud__br">
+            <span class="d-none d-sm-inline">Scroll to part the arch</span>
+            <span class="d-sm-none">Scroll</span>
+            <span class="scroll-cue-dot" style="display:inline-block;">&darr;</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Museum Overview & Live Data Statistics -->
-    <section id="museum-overview" class="museum-section reveal-section">
+    <!-- ACT II: Museum Overview & Live Data Statistics -->
+    <section id="museum-overview" class="museum-section">
       <div class="container">
         <div class="row align-items-center g-5">
-          <div class="col-lg-6">
+          <div class="col-lg-6" data-reveal>
             <div class="section-eyebrow">Museum Overview</div>
             <h2 class="section-title">Bridging Physical Galleries &amp; Digital Discovery</h2>
             <p class="font-serif-narrative mb-3">
               Regional archaeological museums often rely on static printed labels that offer minimal historical context. HeritageLens reimagines the museum visit—empowering students, families, and travelers to inspect high-resolution artifacts, walk through a 3D virtual pavilion, listen to guided narration, and reserve timed entry slots online.
             </p>
             <p class="small text-muted mb-4">
-              Curated with particular emphasis on Karnataka’s monumental heritage—from Ashokan edicts in Raichur and Chitradurga to Badami, Pattadakal, Belur, Halebidu, Hampi, and Mysuru—each entry clearly distinguishes physical museum objects from in-situ architectural landmarks.
+              Curated with particular emphasis on Karnataka’s monumental heritage—from Ashokan edicts in Raichur and Chitradurga to Badami, Pattadakal, Belur, Halebidu, Hampi, and Mysuru—each entry clearly distinguishes physical museum objects from in-situ architectural landmarks and artistic reconstructions.
             </p>
             <div class="d-flex flex-wrap gap-2">
               <a href="audio-guide.html" class="btn-museum-outline py-2 px-3">
@@ -115,31 +165,31 @@
 
           <div class="col-lg-6">
             <div class="row g-3">
-              <div class="col-6">
-                <div class="p-4 rounded text-center h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <div class="col-6" data-reveal style="--i:0">
+                <div class="p-4 rounded text-center h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:20px!important;">
                   <i data-lucide="landmark" style="width:28px;height:28px;color:var(--hl-gold);" class="mb-2"></i>
-                  <div class="display-5 font-display fw-bold" style="color:var(--hl-gold);" id="statTotalArtifacts">0</div>
+                  <div class="display-5 font-display fw-bold" style="color:var(--hl-gold);font-variant-numeric:tabular-nums;" id="statTotalArtifacts">0</div>
                   <div class="small text-muted mt-1">Documented Artifacts &amp; Sites</div>
                 </div>
               </div>
-              <div class="col-6">
-                <div class="p-4 rounded text-center h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <div class="col-6" data-reveal style="--i:1">
+                <div class="p-4 rounded text-center h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:20px!important;">
                   <i data-lucide="crown" style="width:28px;height:28px;color:var(--hl-gold);" class="mb-2"></i>
-                  <div class="display-5 font-display fw-bold" style="color:var(--hl-gold);" id="statTotalDynasties">0</div>
+                  <div class="display-5 font-display fw-bold" style="color:var(--hl-gold);font-variant-numeric:tabular-nums;" id="statTotalDynasties">0</div>
                   <div class="small text-muted mt-1">Major Dynasties Profiled</div>
                 </div>
               </div>
-              <div class="col-6">
-                <div class="p-4 rounded text-center h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <div class="col-6" data-reveal style="--i:2">
+                <div class="p-4 rounded text-center h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:20px!important;">
                   <i data-lucide="sparkles" style="width:28px;height:28px;color:var(--hl-gold);" class="mb-2"></i>
-                  <div class="display-5 font-display fw-bold" style="color:var(--hl-gold);" id="statTotalExhibitions">0</div>
+                  <div class="display-5 font-display fw-bold" style="color:var(--hl-gold);font-variant-numeric:tabular-nums;" id="statTotalExhibitions">0</div>
                   <div class="small text-muted mt-1">Curated Digital Exhibitions</div>
                 </div>
               </div>
-              <div class="col-6">
-                <div class="p-4 rounded text-center h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              <div class="col-6" data-reveal style="--i:3">
+                <div class="p-4 rounded text-center h-100" style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:20px!important;">
                   <i data-lucide="clock" style="width:28px;height:28px;color:var(--hl-gold);" class="mb-2"></i>
-                  <div class="display-5 font-display fw-bold" style="color:var(--hl-gold);" id="statTotalPeriods">0</div>
+                  <div class="display-5 font-display fw-bold" style="color:var(--hl-gold);font-variant-numeric:tabular-nums;" id="statTotalPeriods">0</div>
                   <div class="small text-muted mt-1">Historical Eras Mapped</div>
                 </div>
               </div>
@@ -149,69 +199,335 @@
       </div>
     </section>
 
-    <!-- 3. Featured Artifacts -->
-    <section class="museum-section museum-section-alt reveal-section">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
-          <div>
-            <div class="section-eyebrow">Curated Highlights</div>
-            <h2 class="section-title mb-1">Featured Artifacts &amp; Monuments</h2>
-            <p class="section-subtitle mb-0">Inspect high-resolution specimens, zoom into carved stone details, and listen to narrated transcripts.</p>
-          </div>
-          <a href="gallery.html" class="btn-museum-outline">
+    <!-- ACT III: Sideways Curated Artifact Reel (SELENE MissionLog Pattern) -->
+    <section id="stReelStage" class="st-stage st-reel-stage" aria-labelledby="stReelTitle">
+      <div class="st-pin st-reel-pin">
+        <div class="st-reel__intro">
+          <div class="section-eyebrow">Curated Highlights</div>
+          <h2 id="stReelTitle" class="section-title mb-2">Featured Artifacts &amp; Monuments</h2>
+          <p class="section-subtitle mb-3">
+            Scroll to glide across six keystone specimens—from Ashokan Brahmi edicts to Chalukya stone reliefs.
+          </p>
+          <a href="gallery.html" class="btn-museum-outline py-2 px-3">
             <span>View Full Collection</span>
             <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
           </a>
-        </div>
-        <div class="row g-4" id="featuredArtifactsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 4. Explore by Dynasty -->
-    <section class="museum-section reveal-section">
-      <div class="container">
-        <div class="text-center mb-5">
-          <div class="section-eyebrow">Royal Lineages</div>
-          <h2 class="section-title">Explore by Dynasty</h2>
-          <p class="section-subtitle mx-auto">From Mauryan rock edicts to Chalukya, Rashtrakuta, Hoysala, Vijayanagara, and Wodeyar patronage across Karnataka and India.</p>
-        </div>
-        <div class="row g-4" id="homeDynastiesGrid"></div>
-      </div>
-    </section>
-
-    <!-- 5. Featured Exhibitions -->
-    <section class="museum-section museum-section-alt reveal-section">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
-          <div>
-            <div class="section-eyebrow">Digital Galleries (Prototype)</div>
-            <h2 class="section-title mb-1">Featured Exhibitions</h2>
-            <p class="section-subtitle mb-0">Thematic virtual rooms pairing epigraphy, sculpture, architecture, and coinage.</p>
+          <div class="st-reel__counter st-mono" aria-hidden="true">
+            <span><strong id="stReelNow" style="color:var(--text-primary);">01</strong> / <span id="stReelTotal">06</span></span>
+            <span class="st-reel__bar"><span id="stReelBar"></span></span>
           </div>
-          <a href="exhibitions.html" class="btn-museum-outline">
-            <span>All Exhibitions</span>
-            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-          </a>
         </div>
-        <div class="row g-4" id="homeExhibitionsGrid"></div>
+        <div class="st-reel__viewport">
+          <ol id="stReelTrack" class="st-reel__track"></ol>
+        </div>
       </div>
     </section>
 
-    <!-- 6. Historical Timeline Preview -->
-    <section class="museum-section reveal-section">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <!-- ACT IV: Scroll-Drawn Historical Chronicle (SELENE Trajectory Pattern) -->
+    <section id="stRouteStage" class="st-stage st-route-stage" aria-labelledby="stRouteHeading">
+      <div class="st-pin st-route-pin">
+        <div class="st-route__head">
           <div>
             <div class="section-eyebrow">Chronicles Across Millennia</div>
-            <h2 class="section-title mb-1">Historical Timeline Preview</h2>
-            <p class="section-subtitle mb-0">Trace overlapping empires and cultural shifts from Indus Valley urbanism to Independent India.</p>
+            <h2 id="stRouteHeading" class="section-title mb-0">5,000 Years, Drawn As You Scroll</h2>
           </div>
-          <a href="timeline.html" class="btn-museum-gold">
-            <i data-lucide="clock" style="width:16px;height:16px;"></i>
-            <span>Open Complete Timeline</span>
-          </a>
+          <div class="text-md-end">
+            <div class="st-mono text-muted">Historical Epoch</div>
+            <div id="stRouteYear" class="st-route__year" aria-live="off">3300 BCE</div>
+          </div>
         </div>
-        <div class="row g-3" id="homeTimelinePreview"></div>
+
+        <div class="st-route__canvas-wrap">
+          <svg viewBox="0 0 1200 420" class="st-route__svg" role="img" aria-label="Historical chronology path from Indus Valley to Wodeyar Mysuru">
+            <defs>
+              <radialGradient id="stRiderGlow">
+                <stop offset="0" stop-color="#E2C04D" stop-opacity="0.7" />
+                <stop offset="1" stop-color="#E2C04D" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Ghost baseline route -->
+            <g fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 6" style="color:var(--text-muted);">
+              <path d="M 90 290 C 170 120, 250 120, 300 220" />
+              <path d="M 300 220 C 370 330, 460 320, 520 175" />
+              <path d="M 520 175 C 580 75, 670 95, 730 235" />
+              <path d="M 730 235 C 790 345, 880 310, 940 165" />
+              <path d="M 940 165 C 1000 85, 1060 130, 1110 215" />
+            </g>
+
+            <!-- Scroll-drawn active gold legs -->
+            <g fill="none" stroke-width="2.6" stroke-linecap="round">
+              <path class="st-route-leg" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#C9A227" d="M 90 290 C 170 120, 250 120, 300 220" />
+              <path class="st-route-leg" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#D8C3A5" d="M 300 220 C 370 330, 460 320, 520 175" />
+              <path class="st-route-leg" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#E2C04D" d="M 520 175 C 580 75, 670 95, 730 235" />
+              <path class="st-route-leg" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#CD7F32" d="M 730 235 C 790 345, 880 310, 940 165" />
+              <path class="st-route-leg" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#C9A227" d="M 940 165 C 1000 85, 1060 130, 1110 215" />
+            </g>
+
+            <!-- Milestone nodes -->
+            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" style="color:var(--text-muted);">
+              <circle cx="90" cy="290" r="6" fill="#0B0B0F" stroke="#C9A227" stroke-width="2" />
+              <text x="90" y="320" text-anchor="middle">INDUS</text>
+
+              <circle cx="300" cy="220" r="6" fill="#0B0B0F" stroke="#C9A227" stroke-width="2" />
+              <text x="300" y="250" text-anchor="middle">MAURYA</text>
+
+              <circle cx="520" cy="175" r="6" fill="#0B0B0F" stroke="#C9A227" stroke-width="2" />
+              <text x="520" y="152" text-anchor="middle">CHALUKYA</text>
+
+              <circle cx="730" cy="235" r="6" fill="#0B0B0F" stroke="#C9A227" stroke-width="2" />
+              <text x="730" y="266" text-anchor="middle">HOYSALA</text>
+
+              <circle cx="940" cy="165" r="6" fill="#0B0B0F" stroke="#C9A227" stroke-width="2" />
+              <text x="940" y="142" text-anchor="middle">VIJAYANAGARA</text>
+
+              <circle cx="1110" cy="215" r="6" fill="#0B0B0F" stroke="#C9A227" stroke-width="2" />
+              <text x="1110" y="246" text-anchor="middle">WODEYAR</text>
+            </g>
+
+            <!-- Moving astrolabe rider -->
+            <g id="stRouteRider" transform="translate(90 290)">
+              <circle r="18" fill="url(#stRiderGlow)" />
+              <circle r="5" fill="#F5F0E6" stroke="#C9A227" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="st-route__foot">
+          <div id="stRouteEraTag" class="st-mono" style="color:var(--hl-gold);">c. 3300 – 1300 BCE &middot; Era 1/6</div>
+          <div aria-live="polite">
+            <h3 id="stRouteTitle" class="h5 font-display mb-1">Indus Valley Civilization</h3>
+            <p id="stRouteBody" class="small text-muted mb-0"></p>
+          </div>
+          <div class="d-flex flex-column align-items-md-end gap-2">
+            <div id="stRouteBars" class="st-route__bars" aria-hidden="true"></div>
+            <a id="stRouteLink" href="timeline.html" class="small fw-semibold">Open Complete Timeline &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: 120-Frame Scroll-Scrubbed Monument Showcase (NAIADE Pattern) -->
+    <section id="stFilmStage" class="st-stage st-film-stage" aria-label="Vijayanagara Architectural Flythrough">
+      <div class="st-pin st-film-pin">
+        <canvas id="stFilmCanvas" class="st-film-canvas" aria-hidden="true"></canvas>
+        <div class="st-film-vignette" aria-hidden="true"></div>
+
+        <div id="stFilmIntro" class="st-film-intro">
+          <div>
+            <div class="st-mono mb-2" style="color:#E2C04D;">Interactive Monument Flythrough &bull; Artistic Reconstruction</div>
+            <h2 class="st-film-intro__title">Inside the <em class="st-serif-word">Sanctuary</em></h2>
+          </div>
+          <p class="small mb-0" style="max-width:44ch;color:rgba(245,240,230,0.78);">
+            Scroll to scrub the camera from the carved Makara-Torana gateway directly into the Vijayanagara Stone Chariot and Gopuram.
+          </p>
+        </div>
+
+        <!-- Card 01: Stone Chariot -->
+        <aside id="stFilmCard0" class="st-film-card st-film-card--right" aria-label="Vittala Stone Chariot Showcase">
+          <div class="st-film-card__k st-mono d-flex justify-content-between" style="color:#6b5239;">
+            <span>Beat 01 / 02</span>
+            <span>Hampi &bull; 16th Century CE</span>
+          </div>
+          <div>
+            <div class="st-film-card__k st-mono mb-1" style="color:#A98114;">Vijayanagara Empire</div>
+            <h3 class="st-film-card__k font-display h2 mb-2" style="color:#2C1810;">Vittala Stone Chariot</h3>
+            <p class="st-film-card__k small mb-3" style="color:#4E3124;">
+              Carved in granite as an ornate Garuda shrine facing the Vittala Temple sanctum, complete with sculpted wheels and stone elephants.
+            </p>
+          </div>
+          <div class="st-film-card__k st-film-card__thumb mb-3">
+            <img src="assets/images/artifacts/hampi-stone-chariot.jpg" alt="Documented photograph of Vittala Temple Stone Chariot, Hampi" loading="lazy">
+          </div>
+          <div class="st-film-card__k st-film-card__specs mb-3">
+            <div><div class="st-mono" style="font-size:0.6rem;color:#6b5239;">Material</div><strong class="small">Granite</strong></div>
+            <div><div class="st-mono" style="font-size:0.6rem;color:#6b5239;">Patron</div><strong class="small">Tuluva</strong></div>
+            <div><div class="st-mono" style="font-size:0.6rem;color:#6b5239;">Status</div><strong class="small">UNESCO</strong></div>
+          </div>
+          <div class="st-film-card__k d-flex gap-2">
+            <button type="button" class="btn-museum-gold flex-grow-1 py-2" onclick="window.HLArtifactViewer.open('art-25')">Inspect Exhibit</button>
+            <a href="virtual-museum.html?room=vijayanagara" class="btn-museum-outline py-2 px-3" style="color:#2C1810;">3D Hall</a>
+          </div>
+        </aside>
+
+        <!-- Card 02: Dravidian Mandapa & Gopuram -->
+        <aside id="stFilmCard1" class="st-film-card st-film-card--left" aria-label="Vijayanagara Mandapa & Gopuram Showcase">
+          <div class="st-film-card__k st-mono d-flex justify-content-between" style="color:#6b5239;">
+            <span>Beat 02 / 02</span>
+            <span>Tungabhadra Valley</span>
+          </div>
+          <div>
+            <div class="st-film-card__k st-mono mb-1" style="color:#A98114;">Imperial Temple Complex</div>
+            <h3 class="st-film-card__k font-display h2 mb-2" style="color:#2C1810;">Mandapa &amp; Gopuram</h3>
+            <p class="st-film-card__k small mb-3" style="color:#4E3124;">
+              Monolithic granite colonnades with musical pillars surround the axial pillared mandapas and soaring eastern gopuram gateway.
+            </p>
+          </div>
+          <div class="st-film-card__k st-film-card__thumb mb-3">
+            <img src="assets/images/artifacts/hazara-rama-frieze.jpg" alt="Documented photograph of Vijayanagara relief carvings at Hampi" loading="lazy">
+          </div>
+          <div class="st-film-card__k st-film-card__specs mb-3">
+            <div><div class="st-mono" style="font-size:0.6rem;color:#6b5239;">Region</div><strong class="small">Ballari</strong></div>
+            <div><div class="st-mono" style="font-size:0.6rem;color:#6b5239;">Style</div><strong class="small">Dravida</strong></div>
+            <div><div class="st-mono" style="font-size:0.6rem;color:#6b5239;">Archive</div><strong class="small">35 Sites</strong></div>
+          </div>
+          <div class="st-film-card__k d-flex gap-2">
+            <button type="button" class="btn-museum-gold flex-grow-1 py-2" onclick="window.HLArtifactViewer.open('art-29')">Inspect Friezes</button>
+            <a href="exhibitions.html#ex-vijayanagara" class="btn-museum-outline py-2 px-3" style="color:#2C1810;">Exhibition</a>
+          </div>
+        </aside>
+
+        <!-- Masked Outro over Rewound Courtyard -->
+        <div id="stFilmOutro" class="st-film-outro">
+          <div>
+            <span class="st-film-outro__mask"><span class="st-film-outro__line">Eight Dynasties.</span></span>
+            <span class="st-film-outro__mask"><span class="st-film-outro__line"><em class="st-serif-word">Living</em> Stone.</span></span>
+          </div>
+        </div>
+
+        <!-- Chapter Progress Rail -->
+        <div id="stChapterRail" class="st-chapter-rail st-mono" aria-hidden="true">
+          <div class="st-chapter-rail__track">
+            <span class="st-chapter-rail__bg"></span>
+            <span class="st-chapter-rail__fill"></span>
+            <div class="st-chapter-rail__item" data-ch><span class="st-chapter-rail__name">Stone Chariot</span><span>01</span></div>
+            <div class="st-chapter-rail__item" data-ch><span class="st-chapter-rail__name">Gopuram</span><span>02</span></div>
+            <div class="st-chapter-rail__item" data-ch><span class="st-chapter-rail__name">Sanctuary</span><span>03</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rising Architectural Sheet: Dynasties & Featured Exhibitions -->
+    <div class="st-rising-sheet">
+      <!-- Explore by Dynasty -->
+      <section class="museum-section">
+        <div class="container">
+          <div class="text-center mb-5" data-reveal>
+            <div class="section-eyebrow">Royal Lineages</div>
+            <h2 class="section-title">Explore by Dynasty</h2>
+            <p class="section-subtitle mx-auto">From Mauryan rock edicts to Chalukya, Rashtrakuta, Hoysala, Vijayanagara, and Wodeyar patronage across Karnataka and India.</p>
+          </div>
+          <div class="row g-4" id="homeDynastiesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Featured Exhibitions -->
+      <section class="museum-section pt-0">
+        <div class="container">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4" data-reveal>
+            <div>
+              <div class="section-eyebrow">Digital Galleries (Prototype)</div>
+              <h2 class="section-title mb-1">Featured Exhibitions</h2>
+              <p class="section-subtitle mb-0">Thematic virtual rooms pairing epigraphy, sculpture, architecture, and coinage.</p>
+            </div>
+            <a href="exhibitions.html" class="btn-museum-outline">
+              <span>All Exhibitions</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </a>
+          </div>
+          <div class="row g-4" id="homeExhibitionsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ACT VI: WebGL2 Atmospheric Closing & Epigraphic Wordmark Inspector (Drop a Line Pattern) -->
+    <section id="stClosing" class="st-closing" aria-label="Plan Your Visit & Interactive Archive Mark">
+      <div class="st-closing__grid">
+        <div class="st-closing__left" data-reveal>
+          <div>
+            <div class="st-live-pill st-mono mb-3">
+              <span id="stLiveDot" class="st-live-dot"></span>
+              <span id="stLiveStatus">Checking Museum Hours...</span>
+            </div>
+            <h2 class="section-title mb-3" style="line-height:1.08;">
+              Walk the Halls <em class="st-serif-word">In Person</em>.
+            </h2>
+            <p class="small text-muted mb-4">
+              Reserve a timed-entry digital QR pass (prototype), test your knowledge in the 56-question Heritage Quiz, or explore all five halls in our WebGL 3D Virtual Museum.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="booking.html" class="st-mag">
+                <span class="st-mag__fill" aria-hidden="true"></span>
+                <span>Reserve Timed Entry</span>
+                <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-3 border-top" style="border-color:var(--border-subtle)!important;">
+            <div id="stLiveClock" class="st-mono text-muted mb-2">--:-- IST &bull; Hampi / Bengaluru</div>
+            <div class="d-flex flex-wrap gap-3 small">
+              <a href="virtual-museum.html" class="fw-semibold">3D Virtual Museum</a>
+              <a href="audio-guide.html" class="fw-semibold">Audio Guide</a>
+              <a href="collection.html" class="fw-semibold">My Collection</a>
+              <a href="visitor-info.html" class="fw-semibold">Visitor Info</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="stClosingPanel" class="st-panel">
+          <canvas id="stMistCanvas" class="st-mist-canvas" aria-hidden="true"></canvas>
+          <div class="st-panel-grain" aria-hidden="true"></div>
+          <canvas id="stOverlayCanvas" class="st-overlay-canvas" aria-hidden="true"></canvas>
+
+          <div class="st-panel__top">
+            <div class="st-glass-chip">
+              <div class="st-mono" style="color:#E2C04D;">( Epigraphic Inspector )</div>
+              <div class="small mt-1" style="color:rgba(245,240,230,0.82);">Sweep pointer across the mark to inspect glyph vectors &amp; coordinates.</div>
+            </div>
+            <div id="stHoursCard" class="st-glass-chip">
+              <div class="st-mono" style="color:#D8C3A5;">Gallery Schedule</div>
+              <div class="small fw-semibold mt-1">Tue–Sun &middot; 09:00–17:00 IST</div>
+            </div>
+          </div>
+
+          <div id="stWordWrap" class="st-word-region">
+            <svg id="stWordmarkSvg" class="st-gw-svg" viewBox="0 -140 900 280" preserveAspectRatio="xMinYMax meet" font-size="140" font-weight="700" aria-label="HeritageLens Interactive Wordmark">
+              <defs>
+                <linearGradient id="stGwFill0" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="30">
+                  <stop offset="0" stop-color="#FAF7F0" stop-opacity="0.98" />
+                  <stop offset="0.6" stop-color="#F5F0E6" stop-opacity="0.92" />
+                  <stop offset="1" stop-color="#D8C3A5" stop-opacity="0.82" />
+                </linearGradient>
+                <linearGradient id="stGwFill1" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="160">
+                  <stop offset="0" stop-color="#E2C04D" stop-opacity="0.96" />
+                  <stop offset="1" stop-color="#C9A227" stop-opacity="0.86" />
+                </linearGradient>
+                <radialGradient id="stGwK">
+                  <stop offset="0" stop-color="#000" />
+                  <stop offset="0.55" stop-color="#000" />
+                  <stop offset="1" stop-color="#000" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="stGwW">
+                  <stop offset="0" stop-color="#fff" />
+                  <stop offset="0.55" stop-color="#fff" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </radialGradient>
+                <mask id="stGwHideMask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="7000" height="7000">
+                  <rect id="stGwHideRect" x="-3000" y="-3000" width="7000" height="7000" fill="#fff" />
+                  <circle id="stGwHideDot" cx="-9999" cy="-9999" r="0" fill="url(#stGwK)" />
+                </mask>
+                <mask id="stGwShowMask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="7000" height="7000">
+                  <circle id="stGwShowDot" cx="-9999" cy="-9999" r="0" fill="url(#stGwW)" />
+                </mask>
+              </defs>
+
+              <text id="stGwMeasure0" x="0" y="0" letter-spacing="-0.02em" visibility="hidden">HERITAGE</text>
+              <text id="stGwMeasure1" x="0" y="133" letter-spacing="-0.02em" visibility="hidden">LENS</text>
+
+              <g id="stGwFillGroup" mask="url(#stGwHideMask)"></g>
+              <g id="stGwAntsGroup" mask="url(#stGwShowMask)"></g>
+            </svg>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 position-relative" style="z-index:4;">
+            <span class="st-mono" style="color:rgba(216,195,165,0.72);">Heritage Archive Engine &bull; WebGL2 &bull; 35 Curated Exhibits</span>
+            <a href="#top" class="st-glass-chip py-2 px-3 small text-white text-decoration-none">Back to Sanctuary &uarr;</a>
+          </div>
+
+          <div id="stInspectChip" class="st-inspect-chip" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -221,8 +537,7 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 
   <script src="data/museum-config.js"></script>
   <script src="data/artifacts.js"></script>
@@ -235,6 +550,14 @@
   <script src="js/navigation.js"></script>
   <script src="js/search.js"></script>
   <script src="js/artifact-viewer.js"></script>
+
+  <script src="js/scroll-math.js"></script>
+  <script src="js/scroll-engine.js"></script>
+  <script src="js/scroll-reveals.js"></script>
+  <script src="js/scroll-film.js"></script>
+  <script src="js/mist-shader.js"></script>
+  <script src="js/wordmark-inspector.js"></script>
+  <script src="js/home-stages.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

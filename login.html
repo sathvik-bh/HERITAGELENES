@@ -66,8 +66,9 @@
           </form>
 
           <hr class="my-4" style="border-color:var(--border-subtle);">
-          <div class="text-center small">
-            New to HeritageLens? <a href="register.html" class="fw-semibold">Create a Visitor Account &rarr;</a>
+          <div class="text-center small d-grid gap-2">
+            <div>New to HeritageLens? <a href="register.html" class="fw-semibold">Create a Visitor Account &rarr;</a></div>
+            <div class="text-muted">Accounts are optional &mdash; <a href="index.html" class="fw-semibold">Explore the Museum as Guest &rarr;</a></div>
           </div>
         </div>
       </div>
@@ -136,7 +137,7 @@
             showAlert('alert-danger', res.error || 'Unable to sign in.');
           }
         } catch (err) {
-          showAlert('alert-danger', 'Network error reaching Cloudflare Worker API.');
+          showAlert('alert-danger', 'Unable to reach Cloudflare Worker API right now. You may continue exploring HeritageLens as a guest.');
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = 'Sign In';

@@ -167,6 +167,17 @@ document.addEventListener('DOMContentLoaded', () => {
           e.preventDefault();
           objCamera.position.z = Math.max(2.2, Math.min(7.5, objCamera.position.z + e.deltaY * 0.003));
         }, { passive: false });
+
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(() => {
+            if (!objRenderer || !objCamera) return;
+            const nw = vCanvas.clientWidth || 680;
+            const nh = vCanvas.clientHeight || 360;
+            objCamera.aspect = nw / nh;
+            objCamera.updateProjectionMatrix();
+            objRenderer.setSize(nw, nh, false);
+          }).observe(vCanvas);
+        }
       } catch (err) {
         console.warn('3D object viewer initialization failed:', err);
         return;
@@ -269,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   resize3D();
   window.addEventListener('resize', resize3D);
+  document.addEventListener('fullscreenchange', resize3D);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resize3D).observe(shell3d);
+  }
 
   // Balanced Museum Lighting
   scene.add(new THREE.AmbientLight(0xfff5e0, 0.58));
@@ -410,21 +425,35 @@ document.addEventListener('DOMContentLoaded', () => {
     goldRing.position.y = 1.33;
 
     const glassCase = new THREE.Mesh(
-      new THREE.BoxGeometry(1.1, 1.15, 1.1),
+      new THREE.BoxGeometry(1.12, 1.16, 1.12),
       new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
         transparent: true,
-        opacity: 0.16,
-        roughness: 0.1
+        opacity: 0.14,
+        roughness: 0.1,
+        depthWrite: false
       })
     );
+    glassCase.renderOrder = 2;
     glassCase.position.y = 1.94;
 
-    const photoTex = texLoader.load(ex.artifact.image);
     const frame = new THREE.Mesh(
       new THREE.BoxGeometry(0.92, 0.92, 0.06),
-      new THREE.MeshBasicMaterial({ map: photoTex })
+      new THREE.MeshBasicMaterial({ color: 0x1a1a23 })
     );
+    texLoader.load(ex.artifact.image, (photoTex) => {
+      frame.material.color.setHex(0xffffff);
+      frame.material.map = photoTex;
+      frame.material.needsUpdate = true;
+      if (photoTex.image && photoTex.image.width && photoTex.image.height) {
+        const aspect = photoTex.image.width / photoTex.image.height;
+        if (aspect >= 1) {
+          frame.scale.set(1, Math.max(0.45, 1 / aspect), 1);
+        } else {
+          frame.scale.set(Math.max(0.45, aspect), 1, 1);
+        }
+      }
+    });
     frame.position.y = 1.94;
 
     const glowRing = new THREE.Mesh(
@@ -450,6 +479,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Controls State (WASD, Arrows, Mouse Drag Look, Touch D-Pad)
   const keys = {};
   window.addEventListener('keydown', (e) => {
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.body.classList.contains('modal-open')) {
+      return;
+    }
     const k = e.key.toLowerCase();
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k) && !shell3d.classList.contains('d-none')) {
       e.preventDefault();
@@ -735,10 +768,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function resolveCollisions() {
+    // Keep visitor outside central lobby rotunda plinth
+    const dxR = player.x - 0;
+    const dzR = player.z - 13.5;
+    const distR = Math.hypot(dxR, dzR);
+    const minRotunda = 2.9;
+    if (distR < minRotunda && distR > 0.001) {
+      player.x = (dxR / distR) * minRotunda;
+      player.z = 13.5 + (dzR / distR) * minRotunda;
+    }
+    // Keep visitor outside exhibit pedestals
+    const minPed = 1.35;
+    for (let i = 0; i < exhibitObjects.length; i++) {
+      const ex = exhibitObjects[i];
+      const dx = player.x - ex.x;
+      const dz = player.z - ex.z;
+      const d = Math.hypot(dx, dz);
+      if (d < minPed && d > 0.001) {
+        player.x = ex.x + (dx / d) * minPed;
+        player.z = ex.z + (dz / d) * minPed;
+      }
+    }
+  }
+
   // Animation Loop
   let prevTime = performance.now();
   function animate(now) {
     requestAnimationFrame(animate);
+    if (document.hidden || shell3d.classList.contains('d-none')) {
+      prevTime = now;
+      return;
+    }
     const dt = Math.min(0.05, (now - prevTime) / 1000);
     prevTime = now;
 
@@ -771,6 +832,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const nz = player.z + (-Math.cos(player.yaw) * fwd - Math.sin(player.yaw) * strafe) * speed;
         player.x = Math.max(-30, Math.min(30, nx));
         player.z = Math.max(-43, Math.min(25, nz));
+        resolveCollisions();
       }
     }
 

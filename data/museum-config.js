@@ -9,6 +9,7 @@ window.HL_CONFIG = {
   version: '1.1.0',
   author: 'Sathvik B H',
   apiBaseUrl: 'https://heritagelens-api.heritagelens-bh.workers.dev',
+  localApiBaseUrl: 'http://127.0.0.1:8787',
   disclaimer: 'Demonstration Prototype: HeritageLens is a student web engineering case study. Schedules, ticket capacities, prices, and booking confirmations are simulated locally in your browser.',
 
   // Simulated Museum Hours & Closure

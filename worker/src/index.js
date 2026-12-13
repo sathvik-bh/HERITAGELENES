@@ -9,7 +9,7 @@ const OTP_TTL_MS = 15 * 60 * 1000;
 
 function corsHeaders(request, env) {
   const origin = request.headers.get('Origin') || '';
-  const allowed = (env.ALLOWED_ORIGINS || 'https://heritagelens.pages.dev,http://127.0.0.1,http://localhost')
+  const allowed = (env.ALLOWED_ORIGINS || 'https://heritagelens.pages.dev,http://127.0.0.1,http://localhost,https://localhost,http://[::1]')
     .split(',')
     .map(s => s.trim())
     .filter(Boolean);
@@ -22,7 +22,7 @@ function corsHeaders(request, env) {
   return {
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Booking-Token',
     'Vary': 'Origin'
   };
 }
@@ -271,6 +271,78 @@ async function createSession(env, userId) {
   return { token: rawToken, expiresAt };
 }
 
+const SLOT_LABELS = {
+  'slot-0900': '9:00 AM – 10:30 AM',
+  'slot-1030': '10:30 AM – 12:00 PM',
+  'slot-1200': '12:00 PM – 1:30 PM',
+  'slot-1400': '2:00 PM – 3:30 PM',
+  'slot-1530': '3:30 PM – 5:00 PM'
+};
+const TICKET_PRICES = { adult: 100, student: 50, child: 30, senior: 60 };
+const SLOT_CAPACITY = 40;
+
+async function ensureBookingsTable(env) {
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS guest_bookings (
+      booking_id TEXT PRIMARY KEY,
+      user_id TEXT,
+      manage_token_hash TEXT NOT NULL,
+      visit_date TEXT NOT NULL,
+      slot_id TEXT NOT NULL,
+      slot_label TEXT NOT NULL,
+      quantities_json TEXT NOT NULL,
+      total_visitors INTEGER NOT NULL,
+      total_amount INTEGER NOT NULL,
+      visitor_name TEXT NOT NULL,
+      visitor_email TEXT NOT NULL,
+      visitor_phone TEXT NOT NULL,
+      qr_payload TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'confirmed',
+      created_at TEXT NOT NULL,
+      cancelled_at TEXT
+    )`
+  ).run();
+}
+
+async function authorizeBookingAccess(request, env, bookingId) {
+  const user = await getAuthenticatedUser(request, env);
+  const manageToken = (request.headers.get('X-Booking-Token') || '').trim();
+  if (!user && !manageToken) {
+    return { status: 401, error: 'Authorization or booking ownership token required.' };
+  }
+  const row = await env.DB.prepare('SELECT * FROM guest_bookings WHERE booking_id = ?').bind(bookingId).first();
+  if (!row) {
+    return { status: 404, error: 'Booking not found or access denied.' };
+  }
+  const tokenMatches = manageToken
+    ? timingSafeEqualHex(await sha256Hex(manageToken), row.manage_token_hash)
+    : false;
+  const userOwns = Boolean(user && row.user_id && row.user_id === user.id);
+  if (!tokenMatches && !userOwns) {
+    return { status: 404, error: 'Booking not found or access denied.' };
+  }
+  return { status: 200, row };
+}
+
+function projectBooking(row) {
+  return {
+    bookingId: row.booking_id,
+    createdAt: row.created_at,
+    visitDate: row.visit_date,
+    slotId: row.slot_id,
+    slotLabel: row.slot_label,
+    quantities: JSON.parse(row.quantities_json || '{}'),
+    totalVisitors: row.total_visitors,
+    totalAmount: row.total_amount,
+    visitorName: row.visitor_name,
+    visitorEmail: row.visitor_email,
+    visitorPhone: row.visitor_phone,
+    qrPayload: row.qr_payload,
+    status: row.status,
+    cancelledAt: row.cancelled_at || null
+  };
+}
+
 async function readJsonBody(request) {
   const len = Number(request.headers.get('content-length') || 0);
   if (len > 65536) throw new Error('Payload too large');
@@ -296,7 +368,8 @@ export default {
           service: 'heritagelens-api',
           database: 'd1-connected',
           emailConfigured: senderConfigured || Boolean(env.GMAIL_WEBHOOK_URL),
-          emailMode
+          emailMode,
+          capabilities: ['auth', 'guest-bookings', 'ticket-ownership', 'email']
         });
       }
 
@@ -477,14 +550,184 @@ export default {
         return jsonResponse(request, env, { ok: true });
       }
 
+      if (request.method === 'POST' && path === '/api/bookings') {
+        await ensureBookingsTable(env);
+        const body = await readJsonBody(request);
+        const visitDate = String(body.visitDate || '').trim();
+        const slotId = String(body.slotId || '').trim();
+        const visitorName = String(body.visitorName || '').trim();
+        const visitorEmail = String(body.visitorEmail || '').trim().toLowerCase();
+        const visitorPhone = String(body.visitorPhone || '').trim();
+
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(visitDate)) {
+          return jsonResponse(request, env, { ok: false, error: 'Enter a valid visit date (YYYY-MM-DD).' }, 400);
+        }
+        const todayIso = new Date().toISOString().split('T')[0];
+        if (visitDate < todayIso) {
+          return jsonResponse(request, env, { ok: false, error: 'Past dates cannot be booked.' }, 400);
+        }
+        const [yy, mm, dd] = visitDate.split('-').map(Number);
+        if (new Date(Date.UTC(yy, mm - 1, dd)).getUTCDay() === 1) {
+          return jsonResponse(request, env, { ok: false, error: 'The museum is closed on Mondays.' }, 400);
+        }
+        if (!SLOT_LABELS[slotId]) {
+          return jsonResponse(request, env, { ok: false, error: 'Select a valid timed entry slot.' }, 400);
+        }
+        if (visitorName.length < 2) {
+          return jsonResponse(request, env, { ok: false, error: 'Enter visitor full name.' }, 400);
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(visitorEmail)) {
+          return jsonResponse(request, env, { ok: false, error: 'Enter a valid email address.' }, 400);
+        }
+        const phoneDigits = visitorPhone.replace(/[\s\-+]/g, '');
+        const normDigits = phoneDigits.startsWith('91') && phoneDigits.length === 12 ? phoneDigits.slice(2) : phoneDigits;
+        if (!/^[6-9]\d{9}$/.test(normDigits)) {
+          return jsonResponse(request, env, { ok: false, error: 'Enter a valid 10-digit Indian mobile number.' }, 400);
+        }
+
+        const rawQ = body.quantities && typeof body.quantities === 'object' ? body.quantities : {};
+        const quantities = {};
+        let totalVisitors = 0;
+        let totalAmount = 0;
+        for (const key of Object.keys(TICKET_PRICES)) {
+          const n = Math.max(0, Math.min(10, Math.floor(Number(rawQ[key] || 0))));
+          quantities[key] = n;
+          totalVisitors += n;
+          totalAmount += n * TICKET_PRICES[key];
+        }
+        if (totalVisitors < 1 || totalVisitors > 10) {
+          return jsonResponse(request, env, { ok: false, error: 'Select between 1 and 10 visitors per booking.' }, 400);
+        }
+
+        const usedRow = await env.DB.prepare(
+          `SELECT COALESCE(SUM(total_visitors), 0) AS used FROM guest_bookings WHERE visit_date = ? AND slot_id = ? AND status = 'confirmed'`
+        ).bind(visitDate, slotId).first();
+        const used = Number(usedRow?.used || 0);
+        if (used + totalVisitors > SLOT_CAPACITY) {
+          return jsonResponse(request, env, { ok: false, error: 'Insufficient remaining capacity for this time slot.' }, 409);
+        }
+
+        const user = await getAuthenticatedUser(request, env);
+        const randBytes = new Uint16Array(1);
+        crypto.getRandomValues(randBytes);
+        const code = String(1000 + (randBytes[0] % 9000));
+        const bookingId = `HL-${visitDate.replace(/-/g, '')}-${code}`;
+        const manageToken = generateSessionToken();
+        const manageTokenHash = await sha256Hex(manageToken);
+        const sig = (await sha256Hex(`${bookingId}|${visitDate}|${slotId}|${totalVisitors}|${manageTokenHash}`)).slice(0, 8);
+        const qrPayload = `HL|${bookingId}|${visitDate}|${slotId}|${totalVisitors}|${sig}`;
+        const createdAt = new Date().toISOString();
+        const cleanPhone = `+91 ${normDigits}`;
+
+        await env.DB.prepare(
+          `INSERT INTO guest_bookings (
+            booking_id, user_id, manage_token_hash, visit_date, slot_id, slot_label,
+            quantities_json, total_visitors, total_amount, visitor_name, visitor_email,
+            visitor_phone, qr_payload, status, created_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?)`
+        ).bind(
+          bookingId,
+          user ? user.id : null,
+          manageTokenHash,
+          visitDate,
+          slotId,
+          SLOT_LABELS[slotId],
+          JSON.stringify(quantities),
+          totalVisitors,
+          totalAmount,
+          visitorName,
+          visitorEmail,
+          cleanPhone,
+          qrPayload,
+          createdAt
+        ).run();
+
+        const booking = {
+          bookingId,
+          createdAt,
+          visitDate,
+          slotId,
+          slotLabel: SLOT_LABELS[slotId],
+          quantities,
+          totalVisitors,
+          totalAmount,
+          visitorName,
+          visitorEmail,
+          visitorPhone: cleanPhone,
+          qrPayload,
+          status: 'confirmed'
+        };
+
+        return jsonResponse(request, env, { ok: true, booking, manageToken }, 201);
+      }
+
+      if (request.method === 'GET' && path === '/api/bookings/mine') {
+        const user = await getAuthenticatedUser(request, env);
+        if (!user) return jsonResponse(request, env, { ok: false, error: 'Unauthorized' }, 401);
+        await ensureBookingsTable(env);
+        const rows = await env.DB.prepare(
+          'SELECT * FROM guest_bookings WHERE user_id = ? ORDER BY created_at DESC LIMIT 50'
+        ).bind(user.id).all();
+        return jsonResponse(request, env, {
+          ok: true,
+          bookings: (rows.results || []).map(projectBooking)
+        });
+      }
+
+      if (request.method === 'POST' && path === '/api/bookings/lookup') {
+        await ensureBookingsTable(env);
+        const body = await readJsonBody(request);
+        const bookingId = String(body.bookingId || '').trim();
+        if (!bookingId) return jsonResponse(request, env, { ok: false, error: 'Booking ID required.' }, 400);
+        const authRes = await authorizeBookingAccess(request, env, bookingId);
+        if (authRes.status !== 200) {
+          return jsonResponse(request, env, { ok: false, error: authRes.error }, authRes.status);
+        }
+        return jsonResponse(request, env, { ok: true, booking: projectBooking(authRes.row) });
+      }
+
+      if (request.method === 'POST' && path === '/api/bookings/cancel') {
+        await ensureBookingsTable(env);
+        const body = await readJsonBody(request);
+        const bookingId = String(body.bookingId || '').trim();
+        if (!bookingId) return jsonResponse(request, env, { ok: false, error: 'Booking ID required.' }, 400);
+        const authRes = await authorizeBookingAccess(request, env, bookingId);
+        if (authRes.status !== 200) {
+          return jsonResponse(request, env, { ok: false, error: authRes.error }, authRes.status);
+        }
+        const row = authRes.row;
+        if (row.status === 'cancelled') {
+          return jsonResponse(request, env, { ok: false, error: 'Booking is already cancelled.' }, 409);
+        }
+        const todayIso = new Date().toISOString().split('T')[0];
+        if (row.visit_date < todayIso) {
+          return jsonResponse(request, env, { ok: false, error: 'Past bookings cannot be cancelled.' }, 400);
+        }
+        const cancelledAt = new Date().toISOString();
+        await env.DB.prepare(
+          `UPDATE guest_bookings SET status = 'cancelled', cancelled_at = ? WHERE booking_id = ?`
+        ).bind(cancelledAt, bookingId).run();
+        const updated = { ...projectBooking(row), status: 'cancelled', cancelledAt };
+        return jsonResponse(request, env, { ok: true, booking: updated });
+      }
+
       if (request.method === 'POST' && path === '/api/bookings/send-ticket') {
         const body = await readJsonBody(request);
         const toEmail = String(body.visitorEmail || '').trim().toLowerCase();
+        const bookingId = String(body.bookingId || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail)) {
           return jsonResponse(request, env, { ok: false, error: 'Valid recipient email required.' }, 400);
         }
-        if (!body.bookingId || !body.visitDate || !body.slotLabel) {
+        if (!/^HL-\d{8}-\d{4}$/.test(bookingId) || !body.visitDate || !body.slotLabel) {
           return jsonResponse(request, env, { ok: false, error: 'Incomplete booking summary.' }, 400);
+        }
+        await ensureBookingsTable(env);
+        const existing = await env.DB.prepare('SELECT user_id, manage_token_hash FROM guest_bookings WHERE booking_id = ?').bind(bookingId).first();
+        if (existing) {
+          const authRes = await authorizeBookingAccess(request, env, bookingId);
+          if (authRes.status !== 200) {
+            return jsonResponse(request, env, { ok: false, error: authRes.error }, authRes.status);
+          }
         }
         const mail = buildTicketEmail(body);
         const mailRes = await sendTransactionalEmail(env, { to: toEmail, ...mail, kind: 'booking-ticket' });
