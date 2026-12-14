@@ -1,18 +1,19 @@
-# OS / Editor
-.DS_Store
-Thumbs.db
-desktop.ini
-.vscode/
-.idea/
+# Environment secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
 
-# Logs & temp
-*.log
-npm-debug.log*
-node_modules/
-__pycache__/
-*.pyc
-tmp/
-temp/
+# Cloudflare
+.wrangler/
 
-# Local AI development skills
-.agents/
+# Deployment output
+deploy/
+dist/
+
+# Generated test results
+tests/last-run.json
+
+# Unnecessary npm lockfile for this static project
+/package-lock.json
